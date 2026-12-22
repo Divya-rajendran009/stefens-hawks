@@ -12,16 +12,15 @@ module.exports = function createErpDemo({ esc, eyebrow, intro }) {
     '<label class="choice"><input type="radio" name="' + name + '" value="' + esc(x) + '"' + (required && i === 0 ? ' required' : '') + '> <span>' + esc(x) + '</span></label>').join('');
 
   const page = () => '<div class="erp-demo">' +
-    intro('COLLEGE ERP · PILOT 2027', 'Book a College ERP demo.', 'See how attendance, internal marks, CO-PO attainment, fees and parent alerts work together, and how they build your NAAC and NBA evidence as you go.') +
+    intro('COLLEGE ERP · PILOT 2027', 'Book a College ERP demo.', 'See College ERP working for your college.') +
     '<section class="wrap demo-layout">' +
       '<aside class="demo-aside">' + eyebrow('WHAT TO EXPECT') +
         '<ol class="demo-steps">' +
-          '<li><strong>Tell us about your college</strong><span>It takes about two minutes.</span></li>' +
-          '<li><strong>We reply to arrange a time</strong><span>By email, phone or WhatsApp, whichever you prefer.</span></li>' +
-          '<li><strong>An online walkthrough</strong><span>Focused on the modules your college cares about, with time for your questions.</span></li>' +
+          '<li><strong>Tell us about your college</strong><span>About two minutes.</span></li>' +
+          '<li><strong>We arrange a time</strong><span>Email, phone or WhatsApp.</span></li>' +
+          '<li><strong>Online walkthrough</strong><span>Focused on what you need.</span></li>' +
         '</ol>' +
-        '<p class="demo-note">College ERP is in development. The demo shows the modules being built for a small group of pilot colleges in early 2027.</p>' +
-        '<p class="demo-note"><a href="/case-studies/college-erp">Read how we are building it →</a></p>' +
+        '<p class="demo-note">In development for an early-2027 pilot. <a href="/case-studies/college-erp">Case study →</a></p>' +
       '</aside>' +
       '<form id="demo-form" class="api-form" data-endpoint="/api/erp-demo" data-sending="Sending your request…" data-done="Thank you! Your demo request has been sent. We will be in touch to arrange a time.">' +
         '<div class="form-grid">' +
@@ -37,7 +36,7 @@ module.exports = function createErpDemo({ esc, eyebrow, intro }) {
             modules.map(m => '<label class="choice"><input type="checkbox" name="modules" value="' + esc(m) + '"> <span>' + esc(m) + '</span></label>').join('') + '</div></fieldset>' +
           '<fieldset class="full choices"><legend>Pilot programme</legend><div class="choice-grid">' + radios('pilot', pilot, true) + '</div></fieldset>' +
           '<fieldset class="full choices"><legend>Best way to reach you <small>(optional)</small></legend><div class="choice-row">' + radios('contactBy', contactBy, false) + '</div></fieldset>' +
-          '<label class="full">Anything else? <small>(optional)</small><textarea name="message" maxlength="1500" rows="4" placeholder="For example: current software, number of departments, accreditation timeline."></textarea></label>' +
+          '<label class="full">Anything else? <small>(optional)</small><textarea name="message" maxlength="1500" rows="4" placeholder="Current software, accreditation timeline…"></textarea></label>' +
           '<label class="full check"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Stefens &amp; Hawks may contact me about College ERP, as described in the <a href="/privacy">Privacy Policy</a>.</span></label>' +
           '<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
         '</div>' +

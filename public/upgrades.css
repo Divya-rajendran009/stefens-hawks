@@ -370,3 +370,13 @@
  .choice{background:#211c26;border-color:#3a3340}
  .choice:has(input:checked){background:#2d2533;border-color:#b79acb}
 }
+
+/* Four-item grids: even rows instead of 3 + 1 */
+@media(min-width:851px){
+ .values:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .product-points:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ .values:has(>:nth-child(3):last-child)>:last-child,
+ .product-points:has(>:nth-child(3):last-child)>:last-child{grid-column:1/-1}
+}
