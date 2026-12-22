@@ -11,7 +11,7 @@ function loadMailEnvironment(root) {
   const file = path.join(root, '.env');
   if (!fs.existsSync(file)) return;
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD|GMAIL_OAUTH_CLIENT_ID|GMAIL_OAUTH_CLIENT_SECRET|GMAIL_OAUTH_REFRESH_TOKEN)\s*=\s*(.*?)\s*$/.exec(line);
+    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD|GMAIL_OAUTH_CLIENT_ID|GMAIL_OAUTH_CLIENT_SECRET|GMAIL_OAUTH_REFRESH_TOKEN|SITE_URL|CONTACT_EMAIL|SOCIAL_URL|WHATSAPP_NUMBER|BOOKING_URL|PLAUSIBLE_DOMAIN|CF_ANALYTICS_TOKEN)\s*=\s*(.*?)\s*$/.exec(line);
     if (!match || process.env[match[1]] !== undefined) continue;
     let value = match[2];
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
@@ -33,6 +33,7 @@ function messageFor(enquiry, sender) {
     'Name: ' + enquiry.name, 'Email: ' + enquiry.email,
     'Company: ' + (enquiry.company || 'Not provided'),
     'Service: ' + enquiry.service, 'Budget: ' + (enquiry.budget || 'Not provided'),
+    'Timeline: ' + (enquiry.timeline || 'Not provided'),
     '', 'Project description:', enquiry.description
   ].join('\n');
   const encoded = Buffer.from(body, 'utf8').toString('base64').match(/.{1,76}/g).join('\r\n');

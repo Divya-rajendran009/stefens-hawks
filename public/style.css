@@ -179,6 +179,8 @@ footer{background:#eee7e0;border-color:#e0d5cc}
  .photo-strip .photo-frame,.photo-strip .photo-frame:first-child{aspect-ratio:1.7}
 }
 
+.not-found{min-height:52vh}.not-found p{margin-inline:auto}.not-found .actions{justify-content:center}
+
 /* Team */
 .team-intro { padding-bottom: 2.5rem; }
 .team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); padding-bottom:clamp(3rem,7vw,7rem); }
