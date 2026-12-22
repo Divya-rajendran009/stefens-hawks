@@ -11,7 +11,7 @@ function loadMailEnvironment(root) {
   const file = path.join(root, '.env');
   if (!fs.existsSync(file)) return;
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD|GMAIL_OAUTH_CLIENT_ID|GMAIL_OAUTH_CLIENT_SECRET|GMAIL_OAUTH_REFRESH_TOKEN|SITE_URL|CONTACT_EMAIL|SOCIAL_URL|WHATSAPP_NUMBER|BOOKING_URL|PLAUSIBLE_DOMAIN|CF_ANALYTICS_TOKEN)\s*=\s*(.*?)\s*$/.exec(line);
+    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD|GMAIL_OAUTH_CLIENT_ID|GMAIL_OAUTH_CLIENT_SECRET|GMAIL_OAUTH_REFRESH_TOKEN|SITE_URL|CONTACT_EMAIL|SOCIAL_URL|WHATSAPP_NUMBER|BOOKING_URL|PLAUSIBLE_DOMAIN|GOOGLE_SITE_VERIFICATION|BING_SITE_VERIFICATION|CF_ANALYTICS_TOKEN)\s*=\s*(.*?)\s*$/.exec(line);
     if (!match || process.env[match[1]] !== undefined) continue;
     let value = match[2];
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
