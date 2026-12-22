@@ -142,8 +142,8 @@ if(canvas){
  }
 }
 
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px 160px 0px"});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.section,.service-list article').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight+160){e.classList.add('reveal');observer.observe(e)}});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px 45% 0px"});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.section,.service-list article').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*1.45){e.classList.add('reveal');observer.observe(e)}});
 document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.category').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  const title=document.querySelector('.back-title');if(title)title.textContent=button.dataset.category;

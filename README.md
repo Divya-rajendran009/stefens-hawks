@@ -43,16 +43,28 @@ Privacy and terms pages contain introductory information and should be reviewed 
 ## Structure
 
 - server.js renders accessible pages, serves assets and handles enquiries.
-- public/style.css contains responsive design tokens and layouts.
+- public/style.css contains responsive design tokens and layouts. public/upgrades.css adds product, contact and legal styles, the phone layout and dark mode.
 - public/client.js handles navigation, form submission, scroll reveals and the animated 3D form.
 - public/mark.png is the supplied logo monogram, prepared with a transparent background.
 
 Motion respects reduced-motion settings. The visual system uses system fonts and a custom canvas renderer to avoid external dependencies.
 
-Optional contact settings
+Optional settings
 
-- CONTACT_EMAIL adds a verified email link to the footer.
-- SOCIAL_URL adds an HTTPS social profile link to the footer.
+- SITE_URL: the public HTTPS origin, e.g. https://stefenshawks.com. Used for canonical links, share images, the sitemap and HSTS. Set it before launch.
+- CONTACT_EMAIL: the email shown in the footer, contact page and legal pages. Defaults to stefenshawks@gmail.com.
+- SOCIAL_URL: an HTTPS social profile (e.g. LinkedIn), shown in the footer and in search-engine structured data.
+- WHATSAPP_NUMBER: digits with country code, e.g. 919876543210. Adds a floating WhatsApp button and footer link.
+- BOOKING_URL: an HTTPS booking page (Calendly, Cal.com). Adds a "Book a call" button on the contact page.
+- PLAUSIBLE_DOMAIN or CF_ANALYTICS_TOKEN: turns on cookie-free analytics (Plausible, or Cloudflare Web Analytics) and allows it in the Content-Security-Policy.
+
+## Products
+
+- TendNest: /products/tendnest, with an interactive preview at /products/tendnest/app.
+- Pandiyan Stores: /products/pandiyan-stores. Online supermarket and Android app for Theni, Tamil Nadu.
+- College ERP: /products/college-erp. Cloud ERP for Indian colleges, pilot in 2027.
+
+Product page content lives in products.js. Privacy and terms content lives in legal.js; review both with a legal adviser before launch.
 
 ## Visual assets
 
