@@ -1,10 +1,32 @@
-const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
-menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
+const menu=document.querySelector('.menu'), nav=document.querySelector('#navigation');
+function setMenu(open){
+ menu?.setAttribute('aria-expanded',String(open));
+ menu?.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+ nav?.classList.toggle('open',open);
+ if(!open)nav?.querySelectorAll('details[open]').forEach(d=>d.open=false);
+}
+menu?.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+nav?.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+matchMedia('(max-width: 960px)').addEventListener('change',()=>setMenu(false));
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const open=nav?.querySelector('details[open]');
+ if(open){open.open=false;open.querySelector('summary')?.focus()}
+ else if(menu?.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.nav'))setMenu(false);
+ else nav?.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+});
 window.addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',scrollY>15);const t=document.querySelector('.to-top');if(t)t.classList.toggle('show',scrollY>innerHeight*1.2)},{passive:true});
 const form=document.querySelector('#enquiry');
 if(form){
  const selected=new URLSearchParams(location.search).get('service');
- if(selected){const s=form.elements.service;const match=[...s.options].find(o=>o.value===selected);if(match)s.value=selected}
+ if(selected){
+  const aliases={'Web Application Development':'Web Application','Mobile Application Development':'Mobile Application'};
+  const s=form.elements.service, value=aliases[selected]||selected;
+  if([...s.options].some(o=>o.value===value))s.value=value;
+ }
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!form.reportValidity())return;
   const button=form.querySelector('button'), status=document.querySelector('#form-status');
@@ -20,7 +42,7 @@ if(form){
 document.querySelectorAll('form.api-form').forEach(f=>{
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(!f.reportValidity())return;
-  const button=f.querySelector('button[type=submit]'), status=f.querySelector('#form-status'), data={};
+  const button=f.querySelector('button[type=submit]'), status=f.querySelector('[role=status]'), data={};
   for(const [k,v] of new FormData(f)){if(k in data)data[k]=[].concat(data[k],v);else data[k]=v}
   if(f.querySelector('input[type=checkbox][name=modules]')&&!('modules' in data))data.modules=[];
   button.disabled=true;status.textContent=f.dataset.sending;
@@ -207,7 +229,7 @@ if(screenLinks.length && typeof HTMLDialogElement!=='undefined'){
    ctx.clearRect(0,0,w,h);
    const phase=motion.matches?0:time*.00022,scale=Math.min(w*.26,h*.65);
    const project=p=>{const f=3.8/(3.8-p[2]);return [w*.5+p[0]*scale*f,h*.51-p[1]*scale*f,p[2]]};
-   const faces=[],N=160,M=10;
+   const faces=[],N=w<650?100:160,M=w<650?6:10;
    for(let i=0;i<N;i++)for(let j=0;j<M;j++){
     const t=i/N*Math.PI*2,tn=(i+1)/N*Math.PI*2,u=-1+j/M*2,un=-1+(j+1)/M*2;
     const p=[point(t,u,phase),point(tn,u,phase),point(tn,un,phase),point(t,un,phase)];
@@ -224,7 +246,7 @@ if(screenLinks.length && typeof HTMLDialogElement!=='undefined'){
     const c='rgb('+f.color.join(',')+')';ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=1.15;ctx.fill();ctx.stroke();}
   }
   function resize(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;ribbon.width=w*d;ribbon.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw(0);}
-  function loop(t){frame=0;if(!visible||document.hidden||motion.matches)return;if(!start)start=t;if(t-last>48){draw(t-start);last=t;}frame=requestAnimationFrame(loop);}
+  function loop(t){frame=0;if(!visible||document.hidden||motion.matches)return;if(!start)start=t;if(t-last>(w<650?80:60)){draw(t-start);last=t;}frame=requestAnimationFrame(loop);}
   function resume(){if(motion.matches)draw(0);else if(visible&&!document.hidden&&!frame)frame=requestAnimationFrame(loop);}
   new ResizeObserver(resize).observe(hero);
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)resume();}).observe(hero);
