@@ -67,6 +67,12 @@ Optional settings
 
 Product page content lives in products.js. Privacy and terms content lives in legal.js; review both with a legal adviser before launch.
 
+## Case studies
+
+`/case-studies` lists one case study per product (TendNest, Pandiyan Stores, College ERP). All the text lives in `case-studies.js`. Each study covers the challenge, what was built, key decisions, the technology, and an honest status line.
+
+Keep them factual: only add results, numbers or customer quotes that are real, and update the **Status** line and `updated` date whenever a product launches or changes. When you finish a client project, you can add it as a new entry in the same list (with the client's permission).
+
 ## Customer reviews
 
 The home page shows a "What our customers say" section, but only once `reviews.json` has at least one approved review. While the file is an empty list (`[]`), the section is hidden.
