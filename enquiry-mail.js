@@ -28,7 +28,17 @@ function configured() {
 
 function messageFor(enquiry, sender) {
   if (!validEmail(sender) || !validEmail(enquiry.email)) throw new Error('Invalid email address');
-  const body = [
+  const isReview = enquiry.kind === 'review';
+  const body = isReview ? [
+    'New customer review from the website (not published yet)', '',
+    'Name: ' + enquiry.name, 'Email: ' + enquiry.email + ' (private, do not publish)',
+    'Role: ' + (enquiry.role || 'Not provided'), 'Company: ' + (enquiry.company || 'Not provided'),
+    'Project: ' + enquiry.project, 'Rating: ' + enquiry.rating + ' out of 5',
+    'Permission to publish: yes', '', 'Review:', enquiry.quote, '',
+    'To publish it, check that this person is a real customer, then add this entry to reviews.json and deploy:', '',
+    JSON.stringify({ name: enquiry.name, role: enquiry.role, company: enquiry.company, project: enquiry.project,
+      rating: enquiry.rating, quote: enquiry.quote, date: enquiry.received.slice(0, 10), consent: true, approved: true }, null, 2)
+  ].join('\n') : [
     'New Stefens & Hawks website enquiry', '',
     'Name: ' + enquiry.name, 'Email: ' + enquiry.email,
     'Company: ' + (enquiry.company || 'Not provided'),
@@ -40,7 +50,7 @@ function messageFor(enquiry, sender) {
   return [
     'From: Stefens & Hawks Website <' + sender + '>',
     'To: <' + recipient + '>', 'Reply-To: <' + enquiry.email + '>',
-    'Subject: New website enquiry', 'Date: ' + new Date().toUTCString(),
+    'Subject: ' + (isReview ? 'New customer review (' + enquiry.rating + '/5) - needs approval' : 'New website enquiry'), 'Date: ' + new Date().toUTCString(),
     'Message-ID: <' + randomUUID() + '@stefenshawks.local>',
     'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64', '', encoded
