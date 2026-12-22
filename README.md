@@ -67,6 +67,25 @@ Optional settings
 
 Product page content lives in products.js. Privacy and terms content lives in legal.js; review both with a legal adviser before launch.
 
+## Customer reviews
+
+The home page shows a "What our customers say" section, but only once `reviews.json` has at least one approved review. While the file is an empty list (`[]`), the section is hidden.
+
+Only publish real reviews from real customers who agreed to it. Never write or edit reviews yourself.
+
+1. Customers send a review from **/review** (linked in the footer and under the reviews section). They choose a star rating and tick a box allowing you to publish it.
+2. The review is emailed to the enquiry inbox with the subject "New customer review (x/5) - needs approval". The email includes a ready-made entry.
+3. Check that the person really is a customer. Then paste the entry into the list in `reviews.json`, commit and deploy.
+
+Each entry looks like this. `role`, `company` and `project` are optional. The customer's email address is never published.
+
+```json
+{ "name": "…", "role": "…", "company": "…", "project": "Website", "rating": 5,
+  "quote": "…", "date": "2027-01-15", "consent": true, "approved": true }
+```
+
+An entry is shown only when `consent` and `approved` are both `true`. To hide a review, set `approved` to `false`. The site shows up to six reviews. It does not add star ratings to Google's structured data, because Google ignores (and can penalise) reviews a company publishes about itself.
+
 ## Visual assets
 
 The TendNest product sections use the two supplied app screenshots. Select either screen to view it at full size. The homepage renders the supplied SH monogram with a WebGL bevel and studio lighting, with a static logo fallback when WebGL is unavailable.

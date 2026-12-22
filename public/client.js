@@ -16,6 +16,19 @@ if(form){
   finally{button.disabled=false}
  });
 }
+const reviewForm=document.querySelector('#review-form');
+if(reviewForm){
+ reviewForm.addEventListener('submit',async e=>{
+  e.preventDefault();if(!reviewForm.reportValidity())return;
+  const button=reviewForm.querySelector('button'), status=reviewForm.querySelector('#form-status');
+  button.disabled=true;status.textContent=reviewForm.dataset.sending;
+  try{const res=await fetch(reviewForm.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(reviewForm)))});
+   const data=await res.json();if(!res.ok)throw Error(data.error||'Submission failed.');
+   status.textContent=reviewForm.dataset.done;reviewForm.reset();
+  }catch(err){status.textContent=err.message||'Could not send your review. Please try again.'}
+  finally{button.disabled=false}
+ });
+}
 const canvas=document.querySelector('#knot');
 if(canvas){
  canvas.setAttribute('aria-label','Animated three-dimensional Stefens & Hawks monogram');
