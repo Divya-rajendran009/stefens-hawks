@@ -37,3 +37,16 @@ main .eyebrow{font-size:.73rem}
   .nav nav.open{max-height:calc(100dvh - 72px);overflow-y:auto}
 }
 @media(prefers-reduced-motion:reduce){.nav-products summary span{transition:none}}
+
+/* The Products link opens the overview. The adjacent control lists the products. */
+.nav-products{display:flex;align-items:center;gap:2px}
+.nav-products details{position:static}
+.nav-products summary{justify-content:center;min-width:26px;min-height:44px;border-radius:7px}
+.nav-products summary:hover{background:var(--card-2,#eee8ed)}
+.nav-products details[open] summary span{transform:rotate(180deg)}
+.nav-products[data-current] > a{color:var(--ink);font-weight:650}
+@media(max-width:960px){
+  .nav-products{display:block}
+  .nav-products > a{display:flex;align-items:center}
+  .nav-products summary{position:absolute;right:8px;top:0;min-width:44px;min-height:46px;padding:0}
+}
