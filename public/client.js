@@ -1,6 +1,6 @@
 const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
-window.addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>15),{passive:true});
+window.addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',scrollY>15);const t=document.querySelector('.to-top');if(t)t.classList.toggle('show',scrollY>innerHeight*1.2)},{passive:true});
 const form=document.querySelector('#enquiry');
 if(form){
  const selected=new URLSearchParams(location.search).get('service');
