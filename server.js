@@ -14,7 +14,6 @@ const services=[
 ['Custom Software','Systems shaped around your process.','Internal tools and inventory systems.','Businesses with special needs.','flow'],
 ['UI/UX Design','Interfaces that are easy to use.','Discovery, prototypes and design systems.','Teams launching a product.','design'],
 ['API & Integrations','Your tools, connected reliably.','APIs, integrations and data pipelines.','Teams with connected systems.','web']]
-const serviceArt=require('./service-art');
 const serviceExplorer=require('./service-explorer');
 const cats=[['Home cleaning','⌂'],['Plumbing','◈'],['Electrical','ϟ'],['Mechanic','⚙'],['Appliance repair','▣'],['Home maintenance','◇']];
 const links=[['Home','/'],['Services','/services'],['Products','/products'],['About','/about'],['Team','/team'],['Contact','/contact']];
@@ -53,7 +52,7 @@ const CS=require('./case-studies')({btn,eyebrow,esc,visuals:P.visuals});
 const DEMO=require('./erp-demo')({esc,eyebrow,intro});
 function home(){return '<section class="hero wrap"><div class="hero-copy">'+eyebrow('TECHNOLOGY & DIGITAL PRODUCTS')+'<h1>Building what’s<br><em>next.</em></h1><p>Digital products, apps and AI that help businesses grow.</p><div class="actions">'+btn('Start a Project','/contact')+btn('Explore Our Work','/products','secondary')+'</div></div>'+art+'</section><section class="section wrap" id="capabilities"><div class="section-heading">'+eyebrow('WHAT WE DO')+'<h2>Technology that moves<br>your business forward.</h2></div><div class="cards home-cards">'+serviceCards()+'</div><p class="case-link"><a href="/services">View all services →</a></p></section>'+P.homeProducts()+R.homeSection(eyebrow)+'<section class="section wrap home-process">'+eyebrow('OUR PROCESS')+'<h2>From idea to launch.</h2>'+steps(processSteps)+'</section>'+cta}
 function intro(k,h,p){return '<section class="page-intro wrap">'+eyebrow(k)+'<h1>'+h+'</h1><p>'+p+'</p></section>'}
-function servicePage(){return serviceExplorer({services,serviceArt,eyebrow,esc})}
+function servicePage(){return serviceExplorer({services,eyebrow,esc})}
 function products(){return P.productsPage()}
 function tend(){return '<div class="tend-page"><section class="hero wrap"><div class="hero-copy">'+eyebrow('A STEFENS & HAWKS PRODUCT')+'<h1>Everyday help.<br><em>One simple app.</em></h1><p>Cleaning, plumbing, repairs and more, in one app.</p><div class="actions">'+btn('Try TendNest','#app')+btn('Explore services','#categories','secondary')+'</div></div></section>'+appExperience()+'<section class="section wrap" id="categories">'+eyebrow('SERVICE CATEGORIES')+'<h2>Home services.</h2><div class="cards">'+cats.map((c,i)=>'<div class="service-card category-photo-card">'+photo(...categoryPhotos[i],'card-photo')+'<h3>'+c[0]+'</h3></div>').join('')+'</div><p>App screens are illustrative.</p><p class="case-link"><a href="/case-studies/tendnest">Read the TendNest case study →</a></p></section></div>'}
 function about(){
@@ -260,9 +259,6 @@ http.createServer((req,res)=>{
  if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,'Method not allowed');
  if(p==='/robots.txt')return send(res,200,'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+siteBase()+'/sitemap.xml\n','text/plain; charset=utf-8');
  if(p==='/sitemap.xml'){const base=siteBase(),lastmod=new Date(Math.max(...['server.js','products.js','legal.js'].map(n=>fs.statSync(path.join(root,n)).mtimeMs))).toISOString().slice(0,10);return send(res,200,'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).filter(x=>x!=='/review').map(x=>'<url><loc>'+esc(base+x)+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('')+'</urlset>','application/xml')}
- if(/^\/vendor\/three\/(?:three\.module\.min\.js|three\.core\.min\.js|RoundedBoxGeometry\.js|RoomEnvironment\.js)$/.test(p)){
-  const file=path.join(pub,p.slice(1));if(fs.existsSync(file))return sendStatic(req,res,file);
- }
  if(/^\/[a-zA-Z0-9._-]+$/.test(p)){const file=path.join(pub,p.slice(1));if(fs.existsSync(file)&&fs.statSync(file).isFile())return sendStatic(req,res,file)}
  const route=p.length>1?p.replace(/\/$/,''):p;
  if(route==='/review'){res.writeHead(302,{Location:'/contact#reviews'});return res.end()}

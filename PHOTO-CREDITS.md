@@ -23,5 +23,12 @@ Images are illustrative stock photography, not photographs of Stefens & Hawks st
 | photo-services-workspace.webp | [Pexels photo 34212896](https://www.pexels.com/photo/34212896/) |
 | photo-services-collaboration.webp | [Pexels photo 15543027](https://www.pexels.com/photo/15543027/) |
 | photo-about-studio.webp | [Pexels photo 31517321](https://www.pexels.com/photo/31517321/) |
+| photo-service-website.webp | [Pexels photo 326514](https://www.pexels.com/photo/326514/) |
+| photo-service-webapp.webp | [Pexels photo 3888149](https://www.pexels.com/photo/3888149/) |
+| photo-service-mobile.webp | [Pexels photo 3912958](https://www.pexels.com/photo/3912958/) |
+| photo-service-ai.webp | [Pexels photo 16094046](https://www.pexels.com/photo/16094046/) |
+| photo-service-support.webp | [Pexels photo 7709185](https://www.pexels.com/photo/7709185/) |
+| photo-service-automation.webp | [Pexels photo 6779570](https://www.pexels.com/photo/6779570/) |
+| photo-service-network.webp | [Pexels photo 2881229](https://www.pexels.com/photo/2881229/) |
 
 Pandiyan Stores images (photo-pandiyan-fresh.webp, photo-pandiyan-pantry.webp, photo-pandiyan-care.webp) and pandiyan-mark.svg come from the Pandiyan Stores project's own storefront assets. The photographs are original generated illustrations recorded in that project's images/storefront/provenance.json.
