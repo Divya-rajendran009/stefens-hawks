@@ -16,11 +16,15 @@ module.exports = function createLegal({ esc, intro, contactEmail }) {
     section('Who we are', '<p>This website is run by Stefens &amp; Hawks (“we”, “us”). For this website, we are the Data Fiduciary under India’s Digital Personal Data Protection Act, 2023 (“DPDP Act”). You can contact us at ' + mail() + '.</p>') +
     section('What we collect', list([
       '<strong>Enquiry form:</strong> your name, email address, company (optional), the service you are interested in, budget and timeline (optional) and your project description.',
-      '<strong>Technical data:</strong> your IP address is held in memory for up to 10 minutes to prevent spam and abuse. It is not stored with your enquiry.',
+      '<strong>Review form:</strong> your name, email address, role and company (optional), what we built for you, your rating and your review. Your email address is never published; your name, role, company and review are published only if you agree and we approve it.',
+      '<strong>College ERP demo requests:</strong> your name, role, email address, phone or WhatsApp number (optional), your college’s name, city, affiliated university and size, the modules you are interested in and any message.',
+      '<strong>Technical data:</strong> your IP address is held in memory for up to one hour to prevent spam and abuse. It is not stored with what you send us.',
       '<strong>TendNest preview:</strong> anything you enter in the interactive preview stays in your own browser for that session. It is not sent to us.'
     ]) + '<p>We do not use advertising or tracking cookies. If we turn on website analytics, we use a privacy-friendly, cookie-free service that counts page visits without identifying you.</p>') +
     section('Why we use it', list([
       'To reply to your enquiry and discuss your project.',
+      'To arrange and give a College ERP demo, and to follow up about the pilot programme if you asked about it.',
+      'To check and, with your permission, publish customer reviews.',
       'To prepare a proposal or quotation if you ask for one.',
       'To protect the website against spam and misuse.'
     ]) + '<p>We process enquiry data on the basis of the consent you give when you submit the form. You can withdraw consent at any time by emailing us; this does not affect anything we did before you withdrew it.</p>') +

@@ -28,8 +28,19 @@ function configured() {
 
 function messageFor(enquiry, sender) {
   if (!validEmail(sender) || !validEmail(enquiry.email)) throw new Error('Invalid email address');
-  const isReview = enquiry.kind === 'review';
-  const body = isReview ? [
+  const isReview = enquiry.kind === 'review', isDemo = enquiry.kind === 'erp-demo';
+  const body = isDemo ? [
+    'New College ERP demo request from the website', '',
+    'Name: ' + enquiry.name, 'Role: ' + enquiry.role, 'Email: ' + enquiry.email,
+    'Phone / WhatsApp: ' + (enquiry.phone || 'Not provided'),
+    'Prefers to be contacted by: ' + (enquiry.contactBy || 'No preference'), '',
+    'College: ' + enquiry.college, 'City and state: ' + enquiry.city,
+    'Affiliated university: ' + (enquiry.university || 'Not provided'),
+    'Number of students: ' + enquiry.students, 'Pilot programme: ' + enquiry.pilot,
+    'Most interested in: ' + (enquiry.modules.length ? enquiry.modules.join(', ') : 'Not specified'), '',
+    'Message:', enquiry.message || '(none)', '',
+    'They agreed to be contacted about College ERP.'
+  ].join('\n') : isReview ? [
     'New customer review from the website (not published yet)', '',
     'Name: ' + enquiry.name, 'Email: ' + enquiry.email + ' (private, do not publish)',
     'Role: ' + (enquiry.role || 'Not provided'), 'Company: ' + (enquiry.company || 'Not provided'),
@@ -50,7 +61,7 @@ function messageFor(enquiry, sender) {
   return [
     'From: Stefens & Hawks Website <' + sender + '>',
     'To: <' + recipient + '>', 'Reply-To: <' + enquiry.email + '>',
-    'Subject: ' + (isReview ? 'New customer review (' + enquiry.rating + '/5) - needs approval' : 'New website enquiry'), 'Date: ' + new Date().toUTCString(),
+    'Subject: ' + (isDemo ? 'College ERP demo request - ' + enquiry.college.replace(/[\r\n]/g, ' ').slice(0, 80) : isReview ? 'New customer review (' + enquiry.rating + '/5) - needs approval' : 'New website enquiry'), 'Date: ' + new Date().toUTCString(),
     'Message-ID: <' + randomUUID() + '@stefenshawks.local>',
     'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64', '', encoded

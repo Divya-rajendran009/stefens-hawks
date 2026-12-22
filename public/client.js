@@ -16,19 +16,21 @@ if(form){
   finally{button.disabled=false}
  });
 }
-const reviewForm=document.querySelector('#review-form');
-if(reviewForm){
- reviewForm.addEventListener('submit',async e=>{
-  e.preventDefault();if(!reviewForm.reportValidity())return;
-  const button=reviewForm.querySelector('button'), status=reviewForm.querySelector('#form-status');
-  button.disabled=true;status.textContent=reviewForm.dataset.sending;
-  try{const res=await fetch(reviewForm.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(reviewForm)))});
-   const data=await res.json();if(!res.ok)throw Error(data.error||'Submission failed.');
-   status.textContent=reviewForm.dataset.done;reviewForm.reset();
-  }catch(err){status.textContent=err.message||'Could not send your review. Please try again.'}
+// Review and demo-request forms: post as JSON; repeated names (checkboxes) become lists.
+document.querySelectorAll('form.api-form').forEach(f=>{
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();if(!f.reportValidity())return;
+  const button=f.querySelector('button[type=submit]'), status=f.querySelector('#form-status'), data={};
+  for(const [k,v] of new FormData(f)){if(k in data)data[k]=[].concat(data[k],v);else data[k]=v}
+  if(f.querySelector('input[type=checkbox][name=modules]')&&!('modules' in data))data.modules=[];
+  button.disabled=true;status.textContent=f.dataset.sending;
+  try{const res=await fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const out=await res.json();if(!res.ok)throw Error(out.error||'Submission failed.');
+   status.textContent=f.dataset.done;f.reset();
+  }catch(err){status.textContent=err.message||'Could not send the form. Please try again.'}
   finally{button.disabled=false}
  });
-}
+});
 const canvas=document.querySelector('#knot');
 if(canvas){
  canvas.setAttribute('aria-label','Animated three-dimensional Stefens & Hawks monogram');
