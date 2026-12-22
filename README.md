@@ -56,6 +56,7 @@ Optional settings
 - SOCIAL_URL: an HTTPS social profile (e.g. LinkedIn), shown in the footer and in search-engine structured data.
 - WHATSAPP_NUMBER: digits with country code, e.g. 919876543210. Adds a floating WhatsApp button and footer link.
 - BOOKING_URL: an HTTPS booking page (Calendly, Cal.com). Adds a "Book a call" button on the contact page.
+- GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION: the code from Google Search Console or Bing Webmaster Tools (HTML tag method). The site adds the meta tag so you can verify ownership and submit /sitemap.xml.
 - PLAUSIBLE_DOMAIN or CF_ANALYTICS_TOKEN: turns on cookie-free analytics (Plausible, or Cloudflare Web Analytics) and allows it in the Content-Security-Policy.
 
 ## Products
