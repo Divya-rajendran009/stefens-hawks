@@ -49,7 +49,7 @@ module.exports = function createReviews({ root, esc }) {
     return '<section class="section wrap reviews" id="reviews"><div class="section-heading">' + eyebrow('CUSTOMER REVIEWS') +
       '<h2>What our customers say.</h2>' + summary + '</div>' +
       '<div class="review-grid">' + reviews.slice(0, 6).map(card).join('') + '</div>' +
-      '<p class="review-cta">Worked with us? <a href="/review">Share your experience</a></p></section>';
+      '<p class="review-cta">Worked with us? <a href="/contact#reviews">Share your experience</a></p></section>';
   }
 
   return { list, homeSection };

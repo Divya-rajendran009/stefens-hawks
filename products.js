@@ -94,10 +94,10 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
       ['Separate data', 'Every college is isolated.'],
       ['Role-based access', 'Checked on every action.'],
       ['DPDP Act ready', 'Consent, export and India hosting.']]) + '</section>' +
-    '<section class="cta wrap">' + eyebrow('PILOT PROGRAMME 2027') + '<h2>Bring College ERP to your campus.</h2><p>A small pilot group starts in early 2027.</p>' + btn('Book a demo', '/products/college-erp/demo') + '</section></div>';
+    '<div class="wrap product-end-actions">' + btn('Book a demo', '/products/college-erp/demo') + '</div></div>';
 
   function productCta(kicker, h, p, service, label = 'Talk to us') {
-    return '<section class="cta wrap">' + eyebrow(kicker) + '<h2>' + h + '</h2><p>' + p + '</p>' + btn(label, '/contact?service=' + encodeURIComponent(service)) + '</section>';
+    return '<div class="wrap product-end-actions">' + btn(label, '/contact?service=' + encodeURIComponent(service)) + '</div>';
   }
 
   const visuals = { tend: tendVisual, tendCard: tendCardVisual, pandiyan: pandiyanVisual, erp: erpVisual };

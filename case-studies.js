@@ -96,8 +96,7 @@ module.exports = function createCaseStudies({ btn, eyebrow, esc, visuals }) {
       '<section class="section wrap case-text">' + eyebrow('TECHNOLOGY') + '<h2>The stack.</h2>' + chips(s.tech) + '<p>' + esc(s.quality) + '</p></section>' +
       '<section class="section wrap case-text">' + eyebrow('WHERE IT STANDS') + '<h2>Status today.</h2><p>' + esc(s.status) + '</p><p class="case-updated">Last updated ' + updated + '.</p>' +
         '<div class="actions">' + btn('See ' + esc(s.name), s.productUrl, 'secondary') + '</div></section>' +
-      '<section class="cta wrap">' + eyebrow('WANT SOMETHING SIMILAR?') + '<h2>Let’s build yours.</h2><p>Built to the same standard as ' + esc(s.name) + '.</p>' +
-        btn(s.ctaLabel || 'Start a Project', s.ctaUrl || '/contact?service=' + encodeURIComponent(s.service)) + '</section>' +
+      '<div class="wrap product-end-actions">' + btn(s.ctaLabel || 'Start a Project', s.ctaUrl || '/contact?service=' + encodeURIComponent(s.service)) + '</div>' +
       '<nav class="wrap case-next" aria-label="Next case study"><a href="' + next.url + '"><small>Next case study</small><strong>' + esc(next.name) + ' →</strong></a></nav>' +
       '</article>';
   }
@@ -107,7 +106,7 @@ module.exports = function createCaseStudies({ btn, eyebrow, esc, visuals }) {
 
   const index = () => '<section class="page-intro wrap">' + eyebrow('OUR WORK') + '<h1>Case studies.</h1><p>How we built our own products.</p></section>' +
     '<section class="section wrap"><div class="product-cards case-cards">' + studies.map(card).join('') + '</div></section>' +
-    '<section class="cta wrap">' + eyebrow('START A PROJECT') + '<h2>Have an idea? Let’s make it real.</h2><p>Tell us what you want to build.</p>' + btn('Start a Conversation', '/contact') + '</section>';
+    '';
 
   // Link shown on product pages and the products list.
   const link = id => byId[id] ? '<p class="case-link"><a href="' + byId[id].url + '">Read the ' + esc(byId[id].name) + ' case study →</a></p>' : '';
