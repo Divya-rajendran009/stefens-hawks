@@ -24,6 +24,10 @@ Google requires 2-Step Verification for app passwords and may not offer them for
 
 The form validates on the client and server, includes a honeypot and rate limiting, and queues mail privately before sending. Temporary delivery failures are retried while the server runs. If mail is unconfigured, the form reports that delivery is unavailable. For public deployment, use HTTPS, persistent private storage, a shared rate limiter and an appropriate retention policy. The queue and rate limiter are designed for one server instance.
 
+## Hosting on MilesWeb (cPanel / DirectAdmin)
+
+Step-by-step guide: [docs/MILESWEB-SETUP.md](docs/MILESWEB-SETUP.md). In short: upload the files to a folder outside `public_html`, create a Node.js app with `server.js` as the startup file, and set `SITE_URL` and `TRUST_PROXY=1`.
+
 ## Hosting on Render
 
 The included `render.yaml` defines a free Node web service. Create a Blueprint from this repository in the [Render Dashboard](https://dashboard.render.com/). The service uses `MAIL_DIRECT=1` because free instances have ephemeral storage. Failed deliveries return an error so the visitor can retry.
