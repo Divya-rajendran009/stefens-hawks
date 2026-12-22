@@ -86,7 +86,7 @@ Open each of these and check what you see:
 
 - [ ] `https://yourdomain.in/healthz` shows `{"ok":true}`
 - [ ] `https://yourdomain.in` shows the home page, and the padlock appears in the address bar
-- [ ] Products, Case studies, Team and Contact all open
+- [ ] Products, Case studies and Contact all open
 - [ ] Send yourself a test enquiry from the Contact page. It should arrive at stefenshawks@gmail.com within a few minutes
 - [ ] On a phone, the menu button opens the menu
 

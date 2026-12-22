@@ -185,11 +185,6 @@
  .learn,.product-card-tag{color:var(--accent)}
  .tn-app-link{color:var(--accent)}
  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#c7a3d9}
- .team-card{background:var(--card);border-color:var(--line)}
- .team-portrait{background:#29232f}
- .team-index{color:var(--accent)}
- .team-social{color:var(--ink);border-color:#4a4150}
- .team-social:hover,.team-social:focus-visible{background:#2b2431}
 }
 
 /* ---------- Layout polish: alignment and responsiveness ---------- */
