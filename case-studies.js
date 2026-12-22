@@ -67,7 +67,7 @@ module.exports = function createCaseStudies({ btn, eyebrow, esc, visuals }) {
     },
     {
       id: 'college-erp', name: 'College ERP', url: '/case-studies/college-erp', productUrl: '/products/college-erp',
-      kind: 'Education software (SaaS)', service: 'College ERP',
+      kind: 'Education software (SaaS)', service: 'College ERP', ctaUrl: '/products/college-erp/demo', ctaLabel: 'Book a demo',
       title: 'Building College ERP: daily operations that double as accreditation evidence.',
       summary: 'A cloud ERP for Indian colleges where attendance, internal marks, fees and parent alerts feed straight into NAAC and NBA evidence.',
       card: 'Attendance, marks, CO-PO attainment, fees and parent alerts for Indian colleges, with separate data for every college.',
@@ -115,7 +115,7 @@ module.exports = function createCaseStudies({ btn, eyebrow, esc, visuals }) {
       '<section class="section wrap case-text">' + eyebrow('WHERE IT STANDS') + '<h2>Status today.</h2><p>' + esc(s.status) + '</p><p class="case-updated">Last updated ' + updated + '.</p>' +
         '<div class="actions">' + btn('See ' + esc(s.name), s.productUrl, 'secondary') + '</div></section>' +
       '<section class="cta wrap">' + eyebrow('WANT SOMETHING SIMILAR?') + '<h2>Let’s build yours.</h2><p>The same team, process and standards behind ' + esc(s.name) + ' go into every client project.</p>' +
-        btn('Start a Project', '/contact?service=' + encodeURIComponent(s.service)) + '</section>' +
+        btn(s.ctaLabel || 'Start a Project', s.ctaUrl || '/contact?service=' + encodeURIComponent(s.service)) + '</section>' +
       '<nav class="wrap case-next" aria-label="Next case study"><a href="' + next.url + '"><small>Next case study</small><strong>' + esc(next.name) + ' →</strong></a></nav>' +
       '</article>';
   }

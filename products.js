@@ -78,6 +78,7 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
   /* ---------- College ERP page ---------- */
   const erpPage = () => '<div class="product-page erp-page">' +
     intro('A STEFENS & HAWKS PRODUCT', 'The college ERP that gets you accreditation-ready.', 'One cloud platform for daily operations at Indian colleges and universities. Attendance, marks, fees and parent communication feed straight into your NAAC and NBA evidence.') +
+    '<div class="wrap hero-actions">' + btn('Book a demo', '/products/college-erp/demo') + btn('Read the case study', '/case-studies/college-erp', 'secondary') + '</div>' +
     '<div class="wrap product-hero-visual">' + erpVisual() + '</div>' +
     '<section class="section wrap">' + eyebrow('PILOT MODULES') + '<h2>Everything a college runs on.</h2>' + featureGrid([
       ['Institution setup', 'Departments, programmes, batches, sections, subjects and university regulations.'],
@@ -101,7 +102,7 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
       ['Role-based access', 'Every page and action is restricted to the roles that need it.'],
       ['Change history', 'An append-only audit log records every data change.'],
       ['Built for the DPDP Act', 'Consent records, data export and deletion, and hosting in India are part of the pilot plan.']]) + '</section>' +
-    productCta('PILOT PROGRAMME 2027', 'Bring College ERP to your campus.', 'We are working with a small group of colleges for the first pilot. Tell us about your institution.', 'College ERP', 'Join the pilot') + '</div>';
+    '<section class="cta wrap">' + eyebrow('PILOT PROGRAMME 2027') + '<h2>Bring College ERP to your campus.</h2><p>We are working with a small group of colleges for the first pilot. Book a demo and tell us about your institution.</p>' + btn('Book a demo', '/products/college-erp/demo') + '</section></div>';
 
   function productCta(kicker, h, p, service, label = 'Talk to us') {
     return '<section class="cta wrap">' + eyebrow(kicker) + '<h2>' + h + '</h2><p>' + p + '</p>' + btn(label, '/contact?service=' + encodeURIComponent(service)) + '</section>';
