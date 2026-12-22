@@ -218,7 +218,7 @@
 .service-list{padding-bottom:clamp(24px,4vw,48px)}
 
 /* Product cards: three across only when there is room */
-@media(max-width:1180px){
+@media(min-width:651px) and (max-width:1180px){
  .product-cards{grid-template-columns:1fr 1fr}
  .product-cards>:last-child{grid-column:1/-1}
 }
@@ -293,4 +293,45 @@
  .review-avatar{background:#2d2533;color:#e5d6ee}
  .review-project{background:#2a2430}
  .stars-off,.rating-input label{color:#4a4250}
+}
+
+/* ---------- Case studies ---------- */
+.case-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:16px;background:#fffdf9;overflow:hidden}
+.case-facts div{padding:16px 20px;border-left:1px solid var(--line)}
+.case-facts div:first-child{border-left:0}
+.case-facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.case-facts dd{margin:0;font-weight:600;font-size:15px;line-height:1.4;color:var(--ink)}
+.case-text{max-width:860px}
+.case-text p{font-size:17px;line-height:1.7;max-width:none}
+.case-text .chips{margin:6px 0 18px}
+.case-updated{font-size:14px!important;color:var(--muted)}
+.case-study .section h2{margin-bottom:18px}
+.case-next{display:flex;justify-content:center;padding:10px 0 clamp(40px,5vw,70px)}
+.case-next a{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:14px 28px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.case-next a:hover{border-color:var(--ink)}
+.case-next small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.case-next strong{font-size:18px}
+.case-card .product-card-copy p{color:var(--muted);font-size:15px;line-height:1.55;margin:4px 0 10px}
+.case-link{margin-top:18px}
+.case-link a,.inline-link{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+.feature-copy .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@media(max-width:850px){
+ .case-facts{grid-template-columns:1fr 1fr}
+ .case-facts div:nth-child(3){border-left:0}
+ .case-facts div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:420px){
+ .case-facts{grid-template-columns:1fr}
+ .case-facts div{border-left:0}
+ .case-facts div+div{border-top:1px solid var(--line)}
+}
+@media(prefers-color-scheme:dark){
+ .case-facts{background:var(--card)}
+}
+@media(max-width:650px){
+ .case-study .section,.case-study .section>h2,.case-study .section>p{text-align:left}
+ .case-study .section>p{margin-left:0;margin-right:0}
+ .case-study .section>.eyebrow{justify-content:flex-start}
+ .case-study .section .chips{justify-content:flex-start}
+ .case-study .section .actions{justify-content:flex-start}
 }

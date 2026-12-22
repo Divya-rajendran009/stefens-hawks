@@ -35,11 +35,13 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
       text: 'A cloud ERP for Indian colleges and universities. Attendance, internal marks, CO-PO attainment, fees and parent alerts work together, so daily operations also build your NAAC and NBA evidence.',
       chips: ['QR attendance', 'CO-PO attainment', 'Fees & UPI', 'WhatsApp alerts', 'Principal dashboard'], url: '/products/college-erp', cta: 'Explore College ERP', visual: erpVisual }
   ];
+  const caseUrls = { tendnest: '/case-studies/tendnest', pandiyan: '/case-studies/pandiyan-stores', erp: '/case-studies/college-erp' };
+  const caseLink = id => '<p class="case-link"><a href="' + caseUrls[id] + '">Read the case study →</a></p>';
   const feature = (p, flip) => '<div class="feature' + (flip ? ' feature-flip' : '') + '" id="product-' + p.id + '">' + p.visual() +
     '<div class="feature-copy"><div class="product-tag">' + p.mark + ' &nbsp; ' + p.name + ' <small>' + p.status + '</small></div><h3>' + p.title + '</h3><p>' + p.text + '</p>' +
-    chips(p.chips) + btn(p.cta, p.url) + '</div></div>';
+    chips(p.chips) + '<div class="actions">' + btn(p.cta, p.url) + btn('Case study', caseUrls[p.id], 'secondary') + '</div></div></div>';
 
-  const homeProducts = () => '<section class="section wrap"><div class="section-heading">' + eyebrow('OUR PRODUCTS') + '<h2>Built by us. Used every day.</h2><p>We build and run our own products. The same team, process and standards go into client work.</p></div><div class="product-cards">' +
+  const homeProducts = () => '<section class="section wrap"><div class="section-heading">' + eyebrow('OUR PRODUCTS') + '<h2>Built by us. Used every day.</h2><p>We build and run our own products. The same team, process and standards go into client work. <a class="inline-link" href="/case-studies">Read the case studies →</a></p></div><div class="product-cards">' +
     products.map(p => '<a class="product-card product-card-' + p.id + '" href="' + p.url + '"><div class="product-card-visual">' + (p.cardVisual || p.visual)() + '</div><div class="product-card-copy"><span class="product-card-tag">' + p.name + ' · ' + p.status + '</span><h3>' + p.title + '</h3><span class="learn">Explore ' + p.name + ' ↗</span></div></a>').join('') +
     '</div></section>';
 
@@ -70,7 +72,7 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
       ['Simple insights', 'Product views, searches and checkouts, counted without tracking individual shoppers.']]) + '</section>' +
     '<section class="section wrap">' + eyebrow('HOW IT WORKS') + '<h2>From basket to doorstep.</h2>' +
       steps([['Browse', 'Pick a category or search for what you need.'], ['Basket', 'Choose pack sizes and quantities.'], ['Checkout', 'Confirm your address and pay cash on delivery.'], ['Delivered', 'The store packs, dispatches and tracks your order.']]) +
-      '<p>Product photos on this page are illustrative. Prices, stock and delivery times depend on the store.</p></section>' +
+      '<p>Product photos on this page are illustrative. Prices, stock and delivery times depend on the store.</p>' + caseLink('pandiyan') + '</section>' +
     productCta('WANT A STORE LIKE THIS?', 'Bring your shop online.', 'We can build an online store and delivery workspace for your business.', 'Online Store / E-commerce') + '</div>';
 
   /* ---------- College ERP page ---------- */
@@ -93,7 +95,7 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
        ['Audit-ready records', 'Every change is logged with who made it and when.']].map(([h, p], i) => '<div><span>0' + (i + 1) + '</span>' + h + '<p>' + p + '</p></div>').join('') + '</div></section>' +
     '<section class="section wrap">' + eyebrow('ONE ACCOUNT FOR EVERY ROLE') + '<h2>The right view for everyone.</h2>' +
       chips(['Management & Principal', 'IQAC coordinator', 'Head of Department', 'Faculty', 'Office staff', 'Exam cell', 'Accounts', 'Placement officer', 'Students', 'Parents']) +
-      '<p>Each role sees only what it needs. Access is checked on every action.</p></section>' +
+      '<p>Each role sees only what it needs. Access is checked on every action.</p>' + caseLink('erp') + '</section>' +
     '<section class="section wrap">' + eyebrow('SECURITY & PRIVACY') + '<h2>Your college’s data stays yours.</h2>' + featureGrid([
       ['Separate data for every college', 'Each college has its own isolated database space and its own web address.'],
       ['Role-based access', 'Every page and action is restricted to the roles that need it.'],
@@ -105,5 +107,6 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, step
     return '<section class="cta wrap">' + eyebrow(kicker) + '<h2>' + h + '</h2><p>' + p + '</p>' + btn(label, '/contact?service=' + encodeURIComponent(service)) + '</section>';
   }
 
-  return { homeProducts, productsPage, pandiyanPage, erpPage };
+  const visuals = { tend: tendVisual, tendCard: tendCardVisual, pandiyan: pandiyanVisual, erp: erpVisual };
+  return { homeProducts, productsPage, pandiyanPage, erpPage, visuals };
 };
