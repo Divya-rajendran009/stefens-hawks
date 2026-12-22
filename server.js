@@ -172,12 +172,20 @@ function sendStatic(req,res,file){
  if(!hit||hit.etag!==etag){hit={etag,body:fs.readFileSync(file)};staticCache.set(file,hit)}
  send(res,200,hit.body,types[ext]||'application/octet-stream',{'ETag':etag,'Cache-Control':cache});
 }
+// The visitor's address, for rate limits. Behind a hosting proxy the socket address is the proxy itself,
+// so read the header that proxy adds: Render (TRUST_RENDER_PROXY=1) or cPanel/DirectAdmin hosting such as
+// MilesWeb (TRUST_PROXY=1, the right-most X-Forwarded-For entry, which the host's own web server appends).
+function clientIp(req){
+ const net=require('node:net');
+ if(process.env.TRUST_RENDER_PROXY==='1'){const v=String(req.headers['cf-connecting-ip']||'');if(net.isIP(v))return v}
+ if(process.env.TRUST_PROXY==='1'){const v=String(req.headers['x-forwarded-for']||'').split(',').pop().trim();if(net.isIP(v))return v}
+ return req.socket.remoteAddress||'unknown';
+}
 http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'), p=u.pathname;
  if(p==='/healthz'&&req.method==='GET')return send(res,200,JSON.stringify({ok:true}),'application/json');
  if(p==='/api/enquiry' && req.method==='POST'){
-  const forwarded=process.env.TRUST_RENDER_PROXY==='1' ? String(req.headers['cf-connecting-ip']||'') : '';
-  const ip=require('node:net').isIP(forwarded)?forwarded:req.socket.remoteAddress, now=Date.now(), r=rate.get(ip)||{n:0,t:now};
+  const ip=clientIp(req), now=Date.now(), r=rate.get(ip)||{n:0,t:now};
   if(now-r.t>600000){r.n=0;r.t=now} if(r.n>=10)return send(res,429,JSON.stringify({error:'Please try again later.'}),'application/json');
   let body='';req.on('data',c=>{body+=c;if(body.length>12000)req.destroy()});
   req.on('end',async()=>{let enquiry;try{
@@ -194,8 +202,7 @@ http.createServer((req,res)=>{
   }});return
  }
  if(p==='/api/review' && req.method==='POST'){
-  const forwarded=process.env.TRUST_RENDER_PROXY==='1' ? String(req.headers['cf-connecting-ip']||'') : '';
-  const ip=require('node:net').isIP(forwarded)?forwarded:req.socket.remoteAddress, now=Date.now(), key='review:'+ip, r=rate.get(key)||{n:0,t:now};
+  const ip=clientIp(req), now=Date.now(), key='review:'+ip, r=rate.get(key)||{n:0,t:now};
   if(now-r.t>3600000){r.n=0;r.t=now} if(r.n>=3)return send(res,429,JSON.stringify({error:'Please try again later.'}),'application/json');
   let body='';req.on('data',c=>{body+=c;if(body.length>6000)req.destroy()});
   req.on('end',async()=>{let review;try{
