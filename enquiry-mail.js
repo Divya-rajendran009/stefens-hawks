@@ -11,7 +11,7 @@ function loadMailEnvironment(root) {
   const file = path.join(root, '.env');
   if (!fs.existsSync(file)) return;
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD)\s*=\s*(.*?)\s*$/.exec(line);
+    const match = /^\s*(GMAIL_USER|GMAIL_APP_PASSWORD|GMAIL_OAUTH_CLIENT_ID|GMAIL_OAUTH_CLIENT_SECRET|GMAIL_OAUTH_REFRESH_TOKEN)\s*=\s*(.*?)\s*$/.exec(line);
     if (!match || process.env[match[1]] !== undefined) continue;
     let value = match[2];
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
@@ -19,8 +19,11 @@ function loadMailEnvironment(root) {
   }
 }
 
+function oauthConfigured() {
+  return Boolean(process.env.GMAIL_OAUTH_CLIENT_ID && process.env.GMAIL_OAUTH_CLIENT_SECRET && process.env.GMAIL_OAUTH_REFRESH_TOKEN);
+}
 function configured() {
-  return validEmail(process.env.GMAIL_USER || recipient) && Boolean(process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, ''));
+  return validEmail(process.env.GMAIL_USER || recipient) && (oauthConfigured() || Boolean(process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '')));
 }
 
 function messageFor(enquiry, sender) {
@@ -46,8 +49,25 @@ function messageFor(enquiry, sender) {
 async function sendEnquiry(enquiry) {
   if (!configured()) throw new Error('Mail is not configured');
   const sender = process.env.GMAIL_USER || recipient;
-  const password = process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '');
   const message = messageFor(enquiry, sender);
+  if (oauthConfigured()) {
+    const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+      method:'POST', signal:AbortSignal.timeout(20000),
+      body:new URLSearchParams({grant_type:'refresh_token',client_id:process.env.GMAIL_OAUTH_CLIENT_ID,
+        client_secret:process.env.GMAIL_OAUTH_CLIENT_SECRET,refresh_token:process.env.GMAIL_OAUTH_REFRESH_TOKEN})
+    });
+    if (!tokenResponse.ok) throw new Error('Gmail authorization failed');
+    const token = await tokenResponse.json();
+    if (!token.access_token) throw new Error('Gmail authorization failed');
+    const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+      method:'POST', signal:AbortSignal.timeout(20000),
+      headers:{Authorization:'Bearer '+token.access_token,'Content-Type':'application/json'},
+      body:JSON.stringify({raw:Buffer.from(message,'utf8').toString('base64url')})
+    });
+    if (!response.ok) throw new Error('Gmail API rejected the message');
+    return;
+  }
+  const password = process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '');
   const socket = tls.connect({host:'smtp.gmail.com', port:465, servername:'smtp.gmail.com', rejectUnauthorized:true});
   socket.setTimeout(20000, () => socket.destroy(new Error('Mail connection timed out')));
   // Keep an error listener attached throughout the SMTP conversation.

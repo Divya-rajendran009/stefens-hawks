@@ -63,13 +63,16 @@ function footer(){return '<footer><div class="wrap footer-grid"><div>'+brand+'<p
 const pages={'/':['Home',home],'/services':['Services',servicePage],'/products':['Products',products],'/products/tendnest':['TendNest',tend],'/products/tendnest/app':['TendNest App',tendAppPage],'/about':['About',about],'/contact':['Contact',contact],'/privacy':['Privacy Policy',()=>intro('INFORMATION','Privacy Policy','Enquiry information is used to respond to your project request. Contact the site operator for access or deletion requests.')],'/terms':['Terms',()=>intro('INFORMATION','Terms and Conditions','This website provides information about our services and products. Project scope and commercial terms are agreed separately.')]};
 function layout(url){let page=pages[url], title=page[0];return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Stefens & Hawks</title><meta name="description" content="Stefens & Hawks builds digital products, applications and intelligent automation. Explore our services and TendNest."><meta property="og:title" content="'+esc(title)+' | Stefens & Hawks"><meta property="og:description" content="Digital products and intelligent technology solutions."><meta property="og:type" content="website"><link rel="icon" href="/mark.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/cinematic.css"><link rel="stylesheet" href="/tendnest-app.css"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Stefens & Hawks',description:'Technology and digital solutions company'})+'</script><script defer src="/client.js"></script><script defer src="/studio-motion.js"></script><script defer src="/tendnest-app.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="nav wrap">'+brand+'<button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation">'+links.map(l=>'<a '+(url===l[1]?'aria-current="page" ':'')+'href="'+l[1]+'">'+l[0]+'</a>').join('')+'</nav>'+btn('Let’s Talk','/contact','nav-cta')+'</div></header><main id="main">'+page[1]()+'</main>'+footer()+'</body></html>'}
 const rate=new Map();
+setInterval(()=>{const cutoff=Date.now()-600000;for(const [key,value] of rate)if(value.t<cutoff)rate.delete(key);},600000).unref();
 function standaloneTendNest(){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1f6f2"><title>TendNest App | Stefens & Hawks</title><link rel="icon" href="/mark.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/cinematic.css"><link rel="stylesheet" href="/tendnest-app.css"><script defer src="/tendnest-app.js"></script></head><body class="tn-standalone"><main id="main">'+tendAppPage()+'</main></body></html>'}
 function send(res,status,body,type='text/html; charset=utf-8'){res.writeHead(status,{'Content-Type':type,'X-Content-Type-Options':'nosniff'});res.end(body)}
 const types={'.webp':'image/webp','.css':'text/css','.js':'text/javascript','.png':'image/png','.txt':'text/plain','.xml':'application/xml'};
 http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'), p=u.pathname;
+ if(p==='/healthz'&&req.method==='GET')return send(res,200,JSON.stringify({ok:true}),'application/json');
  if(p==='/api/enquiry' && req.method==='POST'){
-  const ip=req.socket.remoteAddress, now=Date.now(), r=rate.get(ip)||{n:0,t:now};
+  const forwarded=process.env.TRUST_RENDER_PROXY==='1' ? String(req.headers['cf-connecting-ip']||'') : '';
+  const ip=require('node:net').isIP(forwarded)?forwarded:req.socket.remoteAddress, now=Date.now(), r=rate.get(ip)||{n:0,t:now};
   if(now-r.t>600000){r.n=0;r.t=now} if(r.n>=10)return send(res,429,JSON.stringify({error:'Please try again later.'}),'application/json');
   let body='';req.on('data',c=>{body+=c;if(body.length>12000)req.destroy()});
   req.on('end',async()=>{let enquiry;try{
@@ -87,12 +90,12 @@ http.createServer((req,res)=>{
  }
  if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,'Method not allowed');
  if(p==='/robots.txt')return send(res,200,'User-agent: *\nAllow: /\nDisallow: /api/\n','text/plain');
- if(p==='/sitemap.xml'){const base=process.env.SITE_URL||'http://localhost:'+(process.env.PORT||3000);return send(res,200,'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).map(x=>'<url><loc>'+esc(base+x)+'</loc></url>').join('')+'</urlset>','application/xml')}
+ if(p==='/sitemap.xml'){const base=(process.env.SITE_URL||process.env.RENDER_EXTERNAL_URL||'http://localhost:'+(process.env.PORT||3000)).replace(/\/$/,'');return send(res,200,'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).map(x=>'<url><loc>'+esc(base+x)+'</loc></url>').join('')+'</urlset>','application/xml')}
  if(/^\/[a-zA-Z0-9._-]+$/.test(p)){const file=path.join(pub,p.slice(1));if(fs.existsSync(file)&&fs.statSync(file).isFile())return send(res,200,fs.readFileSync(file),types[path.extname(file)]||'application/octet-stream')}
  const route=p.length>1?p.replace(/\/$/,''):p;
  if(Object.hasOwn(pages,route))return send(res,200,route==='/products/tendnest/app'?standaloneTendNest():layout(route));
  send(res,404,'<h1>Page not found</h1><a href="/">Return home</a>');
-}).listen(Number(process.env.PORT)||3000,'127.0.0.1',()=>console.log('Stefens & Hawks running at http://localhost:'+(process.env.PORT||3000)));
+}).listen(Number(process.env.PORT)||3000,process.env.HOST||'127.0.0.1',()=>console.log('Stefens & Hawks running on port '+(process.env.PORT||3000)));
 
 
 

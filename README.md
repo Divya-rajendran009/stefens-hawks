@@ -24,6 +24,14 @@ Google requires 2-Step Verification for app passwords and may not offer them for
 
 The form validates on the client and server, includes a honeypot and rate limiting, and queues mail privately before sending. Temporary delivery failures are retried while the server runs. If mail is unconfigured, the form reports that delivery is unavailable. For public deployment, use HTTPS, persistent private storage, a shared rate limiter and an appropriate retention policy. The queue and rate limiter are designed for one server instance.
 
+## Hosting on Render
+
+The included `render.yaml` defines a free Node web service. Create a Blueprint from this repository in the [Render Dashboard](https://dashboard.render.com/). The service uses `MAIL_DIRECT=1` because free instances have ephemeral storage. Failed deliveries return an error so the visitor can retry.
+
+Render free services block outbound SMTP ports. For email on the free plan, configure Gmail API OAuth credentials in the service's Environment settings. Set `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET` and `GMAIL_OAUTH_REFRESH_TOKEN` for the Gmail account in `GMAIL_USER`, with the `https://www.googleapis.com/auth/gmail.send` scope. Enable the Gmail API in the Google Cloud project and obtain an offline refresh token using Google's [server-side authorization flow](https://developers.google.com/workspace/gmail/api/auth/web-server). Keep all credentials in the dashboard's secret environment settings.
+
+On a paid service that allows outbound SMTP, `GMAIL_APP_PASSWORD` can be used instead. Never commit credentials. After connecting your owned domain in Render's Custom Domains settings, set `SITE_URL` to its HTTPS origin and follow Render's DNS instructions.
+
 ## Content and identity
 
 The supplied logo uses “Stefens & Hawks”, while the brief also uses “StefanHawks”. This implementation follows the supplied logo. Confirm the preferred spelling before publishing.

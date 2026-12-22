@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stefens-hawks
+    runtime: node
+    plan: free
+    buildCommand: node --check server.js
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MAIL_DIRECT
+        value: "1"
+      - key: TRUST_RENDER_PROXY
+        value: "1"
+      - key: GMAIL_USER
+        value: stefenshawks@gmail.com

@@ -29,6 +29,7 @@ function createOutbox(directory, mail) {
   }
   async function submit(enquiry) {
     if (!mail.configured()) throw new Error('Mail is not configured');
+    if (process.env.MAIL_DIRECT === '1') { await mail.sendEnquiry(enquiry); return true; }
     fs.mkdirSync(folder, { recursive: true, mode: 0o700 });
     const file = path.join(folder, randomUUID() + '.json');
     fs.writeFileSync(file, JSON.stringify({ enquiry, attempts: 0, nextAttempt: 0 }), { flag: 'wx', mode: 0o600 });
@@ -47,6 +48,7 @@ function createOutbox(directory, mail) {
     } finally { draining = false; }
   }
   function start() {
+    if (process.env.MAIL_DIRECT === '1') return;
     const timer = setInterval(() => { retry().catch(() => {}); }, 60000);
     timer.unref();
     retry().catch(() => {});
