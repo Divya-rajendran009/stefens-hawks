@@ -64,7 +64,8 @@ main .eyebrow{font-size:.73rem;letter-spacing:.12em}
   width:100%;height:100%;object-fit:cover;object-position:50% 0;
   transform:none;transition:none
 }
-.team-card:first-child .team-portrait img,.team-card:first-child:hover .team-portrait img{
+/* Crop fix for Divya's photo, matched by image so it stays correct whatever the card order. */
+.team-card:has(img[src="/team-divya.jpeg"]) .team-portrait img,.team-card:has(img[src="/team-divya.jpeg"]):hover .team-portrait img{
   transform:scale(1.09);transform-origin:50% 100%
 }
 .team-card-copy{flex:1;padding:clamp(18px,2.5vw,28px)}
@@ -154,4 +155,80 @@ main .eyebrow{font-size:.73rem;letter-spacing:.12em}
  .home-process{padding-block:24px}
  .home-process .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-process .steps>div{padding:12px}
+}
+
+/* ==========================================================================
+   Refinements from the ui-polish branch (smaller images, calmer UI).
+   Kept after the shared rules above so the image size caps apply.
+   ========================================================================== */
+:root{--tone:linear-gradient(105deg,#724d86 8%,#a55883 50%,#bc775b 95%);--ease:cubic-bezier(.2,.7,.2,1)}
+body{overflow-x:clip}
+
+/* Two-tone section headings: "Small ideas. Big possibilities." */
+.tone{background:var(--tone);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta .tone{background-image:linear-gradient(110deg,#c9d2ff,#e3b9ee 58%,#f7c1b2)}
+
+/* Header: crisp bar, dark pill call to action */
+header{background:rgba(255,255,255,.86)}
+header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 30px #18151d0d;border-color:transparent}
+.nav-cta{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:40px;padding:11px 18px}
+.nav-cta:hover{background:#3a3156;color:#fff}
+
+/* Secondary actions read as underlined text links */
+.actions .button.secondary,.hero-actions .button.secondary,.cta .button.secondary{background:none;border-color:transparent;padding-inline:6px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:#a55883}
+.actions .button.secondary:hover,.hero-actions .button.secondary:hover{background:none;color:#724d86}
+
+/* Soft glow behind each section (kept within the screen width) */
+.section{position:relative;isolation:isolate}
+.section::before{content:"";position:absolute;z-index:-1;left:50%;top:-60px;width:min(1200px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,#efe3ee 0%,#f5ece4 45%,transparent 100%);opacity:.7;pointer-events:none}
+.section:nth-of-type(even)::before{background:radial-gradient(closest-side,#fbeedf 0%,#f6efe8 45%,transparent 100%)}
+
+/* Images: smaller, centred and responsive */
+img{max-width:100%;height:auto}
+.team-grid{max-width:760px;margin-inline:auto;gap:24px}
+.team-portrait{aspect-ratio:1/1}
+.about-photo{max-width:820px;margin-inline:auto}
+.about-photo .photo-frame{aspect-ratio:16/9;border-radius:20px}
+.photo-strip{max-width:980px;margin-inline:auto}
+.product-hero-visual{max-width:980px;margin-inline:auto}
+.product-hero-visual .product-visual{min-height:0;height:clamp(260px,30vw,420px);border-radius:24px}
+.product-hero-visual .erp-window{width:min(640px,84%);font-size:13px}
+.product-hero-visual .erp-chart{height:110px}
+.feature .product-visual{min-height:0;height:clamp(280px,26vw,380px)}
+.feature .product-visual .erp-window{width:min(480px,86%)}
+.card-photo,.step-photo{border-radius:14px}
+.product-card-visual{height:240px}
+.hero:has(#knot) .art.logo-illustration{height:clamp(240px,27vw,380px)}
+@media(max-width:850px){
+ .product-hero-visual .product-visual{height:clamp(240px,44vw,340px)}
+ .feature .product-visual{height:300px}
+ .product-card-visual{height:220px}
+}
+@media(max-width:650px){
+ .team-grid{max-width:360px}
+ .team-portrait{aspect-ratio:5/4}
+ .about-photo .photo-frame{aspect-ratio:4/3;border-radius:16px}
+ .product-hero-visual .product-visual{height:250px;border-radius:18px}
+ .product-hero-visual .erp-window{width:90%;font-size:11px}
+ .feature .product-visual{height:250px}
+ .product-card-visual{height:200px}
+ .hero:has(#knot) .art.logo-illustration{height:clamp(220px,58vw,310px)}
+ .section::before{height:300px}
+}
+
+/* Back to top */
+.to-top{position:fixed;right:18px;bottom:18px;z-index:14;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:18px;box-shadow:0 8px 24px #17142133;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease),background .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#3a3156}
+.wa-float~.to-top{bottom:80px}
+
+/* Gentle zoom on editorial photos (team portraits stay still) */
+.photo-frame img{transition:transform .8s var(--ease)}
+.photo-frame:hover img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.photo-frame img,.to-top{transition:none}.photo-frame:hover img{transform:none}}
+
+@media(prefers-color-scheme:dark){
+ .section::before{opacity:.12}
+ header{background:rgba(22,21,27,.86)}
+ .tone{background-image:linear-gradient(110deg,#c9d2ff,#e3b9ee 58%,#f7c1b2)}
 }

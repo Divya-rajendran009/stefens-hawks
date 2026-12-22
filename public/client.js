@@ -18,7 +18,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('.nav'))setMenu(false);
  else nav?.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
 });
-window.addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>15),{passive:true});
+window.addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',scrollY>15);const t=document.querySelector('.to-top');if(t)t.classList.toggle('show',scrollY>innerHeight*1.2)},{passive:true});
 const form=document.querySelector('#enquiry');
 if(form){
  const selected=new URLSearchParams(location.search).get('service');
