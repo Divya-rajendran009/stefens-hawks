@@ -95,7 +95,7 @@ module.exports = function createCaseStudies({ btn, eyebrow, esc, visuals }) {
       '<section class="section wrap">' + eyebrow('HOW WE BUILT IT') + '<h2>Decisions that matter.</h2>' + grid(s.approach) + '</section>' +
       '<section class="section wrap case-text">' + eyebrow('TECHNOLOGY') + '<h2>The stack.</h2>' + chips(s.tech) + '<p>' + esc(s.quality) + '</p></section>' +
       '<section class="section wrap case-text">' + eyebrow('WHERE IT STANDS') + '<h2>Status today.</h2><p>' + esc(s.status) + '</p><p class="case-updated">Last updated ' + updated + '.</p>' +
-        '<div class="actions">' + btn('See ' + esc(s.name), s.productUrl, 'secondary') + '</div></section>' +
+      '</section>' +
       '<div class="wrap product-end-actions">' + btn(s.ctaLabel || 'Start a Project', s.ctaUrl || '/contact?service=' + encodeURIComponent(s.service)) + '</div>' +
       '<nav class="wrap case-next" aria-label="Next case study"><a href="' + next.url + '"><small>Next case study</small><strong>' + esc(next.name) + ' →</strong></a></nav>' +
       '</article>';

@@ -22,7 +22,11 @@ window.addEventListener('scroll',()=>document.querySelector('header').classList.
 const form=document.querySelector('#enquiry');
 if(form){
  const selected=new URLSearchParams(location.search).get('service');
- if(selected){const s=form.elements.service;const match=[...s.options].find(o=>o.value===selected);if(match)s.value=selected}
+ if(selected){
+  const aliases={'Web Application Development':'Web Application','Mobile Application Development':'Mobile Application'};
+  const s=form.elements.service, value=aliases[selected]||selected;
+  if([...s.options].some(o=>o.value===value))s.value=value;
+ }
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!form.reportValidity())return;
   const button=form.querySelector('button'), status=document.querySelector('#form-status');
@@ -38,7 +42,7 @@ if(form){
 document.querySelectorAll('form.api-form').forEach(f=>{
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(!f.reportValidity())return;
-  const button=f.querySelector('button[type=submit]'), status=f.querySelector('#form-status'), data={};
+  const button=f.querySelector('button[type=submit]'), status=f.querySelector('[role=status]'), data={};
   for(const [k,v] of new FormData(f)){if(k in data)data[k]=[].concat(data[k],v);else data[k]=v}
   if(f.querySelector('input[type=checkbox][name=modules]')&&!('modules' in data))data.modules=[];
   button.disabled=true;status.textContent=f.dataset.sending;

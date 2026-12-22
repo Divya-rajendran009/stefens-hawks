@@ -91,9 +91,18 @@ main .eyebrow{font-size:.73rem;letter-spacing:.12em}
 .actions{gap:10px}
 .button,.nav-cta{min-height:44px}
 .reveal{opacity:1;transform:none}
+.home-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.about-details .values{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-examples{color:var(--muted)}
+.contact-review-link{width:min(850px,calc(100% - 80px));margin:0 auto 14px}
+.contact-review-link a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1050px){
+  .home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 @media(max-width:960px){
   .wrap,.review-section{width:calc(100% - 48px)}
+  .contact-review-link{width:calc(100% - 48px)}
   .menu{width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
   .nav-products{display:block}
   .nav-products > a{display:flex;align-items:center;padding-right:54px}
@@ -107,6 +116,8 @@ main .eyebrow{font-size:.73rem;letter-spacing:.12em}
 }
 @media(max-width:650px){
   .wrap,.review-section{width:calc(100% - 36px)}
+  .contact-review-link{width:calc(100% - 36px)}
+  .about-details .values{grid-template-columns:1fr}
   .nav{height:62px}
   .page-intro{padding-block:28px 22px}
   .page-intro h1{margin:12px auto}
@@ -128,4 +139,19 @@ main .eyebrow{font-size:.73rem;letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){
   .nav-products summary svg{transition:none}
+}
+
+/* Compact process overview */
+.home-process{padding-block:32px}
+.home-process h2{font-size:clamp(24px,2.5vw,34px);margin:9px 0 16px;line-height:1.15}
+.home-process .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;border-radius:10px;overflow:hidden}
+.home-process .steps>div{padding:14px 16px;min-height:0}
+.home-process .steps>div::before{display:none}
+.home-process .steps>div>span{display:block;font-size:10px;line-height:1.2;margin:0 0 5px}
+.home-process .steps h3{font-size:17px;line-height:1.25;margin:0 0 3px}
+.home-process .steps p{font-size:13px;line-height:1.4;margin:0}
+@media(max-width:650px){
+ .home-process{padding-block:24px}
+ .home-process .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-process .steps>div{padding:12px}
 }
