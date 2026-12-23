@@ -29,6 +29,7 @@ if(form){
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!form.reportValidity())return;
+  if(staticSite)return emailForm(form,formSubject(form));
   const button=form.querySelector('button'), status=document.querySelector('#form-status');
   button.disabled=true;status.textContent='Sending your enquiry…';
   try{const res=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
@@ -38,10 +39,33 @@ if(form){
   finally{button.disabled=false}
  });
 }
+// Static hosting (no server): forms open the visitor's email app with their answers filled in.
+const staticSite=document.documentElement.dataset.static==='1',inbox=document.documentElement.dataset.contact||'';
+function emailForm(form,subject){
+ const rows=new Map(),first=n=>String(n&&n.childNodes[0]?n.childNodes[0].textContent:'').trim();
+ for(const el of form.elements){
+  if(!el.name||el.name==='website'||el.name==='consent'||el.type==='submit')continue;
+  if((el.type==='checkbox'||el.type==='radio')&&!el.checked)continue;
+  let v=String(el.value||'').trim();if(!v)continue;
+  const set=el.closest('fieldset');let label=set&&(el.type==='checkbox'||el.type==='radio')?first(set.querySelector('legend')):first(el.closest('label'));
+  if(el.name==='rating')v+=' out of 5';
+  label=label||el.name;rows.set(label,rows.has(label)?rows.get(label)+', '+v:v);
+ }
+ let body=[...rows].map(([k,v])=>k+': '+v).join('\n\n');
+ if(body.length>1700)body=body.slice(0,1700)+'…';
+ location.href='mailto:'+inbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body+'\n\n— Sent from stefenshawks.in');
+ const status=form.querySelector('[role=status]');
+ if(status)status.textContent='Your email app should open with your message ready. Press Send there to reach us. Nothing opened? Email us at '+inbox+'.';
+}
+const formSubject=f=>{const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+ if(f.id==='review-form')return 'Website review from '+v('name');
+ if(f.id==='demo-form')return 'College ERP demo request – '+v('college');
+ return 'Project enquiry'+(v('service')?' – '+v('service'):'')};
 // Review and demo-request forms: post as JSON; repeated names (checkboxes) become lists.
 document.querySelectorAll('form.api-form').forEach(f=>{
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(!f.reportValidity())return;
+  if(staticSite)return emailForm(f,formSubject(f));
   const button=f.querySelector('button[type=submit]'), status=f.querySelector('[role=status]'), data={};
   for(const [k,v] of new FormData(f)){if(k in data)data[k]=[].concat(data[k],v);else data[k]=v}
   if(f.querySelector('input[type=checkbox][name=modules]')&&!('modules' in data))data.modules=[];
