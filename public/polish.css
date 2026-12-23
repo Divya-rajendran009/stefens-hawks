@@ -212,3 +212,12 @@ img{max-width:100%;height:auto}
  header{background:rgba(22,21,27,.86)}
  .tone{background-image:linear-gradient(110deg,#c9d2ff,#e3b9ee 58%,#f7c1b2)}
 }
+
+/* Home hero scene: the canvas reaches past its box so nothing is ever cut; hero-scene.js fades every edge */
+.hero:has(#knot) .art.logo-illustration{overflow:visible;height:clamp(260px,29vw,410px);z-index:1}
+.hero:has(#knot) .art.logo-illustration #knot{top:-16%;left:0;width:100%;height:132%;filter:none;pointer-events:none}
+.hero:has(#knot) .art.logo-illustration::after{content:"";position:absolute;left:24%;right:24%;bottom:-6%;height:18%;z-index:-1;pointer-events:none;
+ background:radial-gradient(closest-side,#5d3f6a24,#5d3f6a0d 55%,transparent);opacity:0;transition:opacity 1.8s ease .6s}
+.hero:has(#knot) .art.logo-illustration.scene-ready::after{opacity:1}
+@media(max-width:650px){.hero:has(#knot) .art.logo-illustration{height:clamp(200px,52vw,290px);margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.hero:has(#knot) .art.logo-illustration::after{transition:none}}
