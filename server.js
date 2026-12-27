@@ -76,7 +76,7 @@ const enquiryServices=['Website Development','Web Application','Mobile Applicati
 const enquiryBudgets=['Under ₹50,000','₹50,000 – ₹2 lakh','₹2 lakh – ₹5 lakh','₹5 lakh – ₹15 lakh','Above ₹15 lakh','Not sure yet'];
 const enquiryTimelines=['As soon as possible','Within 1 month','1–3 months','3–6 months','Flexible'];
 function optionalSelect(label,name,opts){return '<label>'+label+' <small>(optional)</small><select name="'+name+'"><option value="">Select</option>'+opts.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>'}
-function contactAlternatives(){const e=contactEmail(),w=whatsappLink(),b=bookingUrl();return '<div class="contact-alt"><strong>Prefer to talk?</strong><p>Email <a href="mailto:'+esc(e)+'">'+esc(e)+'</a>'+(w?' or <a href="'+esc(w)+'" rel="noopener noreferrer">message us on WhatsApp</a>':'')+'.</p>'+(b?btn('Book a call',esc(b),'secondary'):'')+'</div>'}
+function contactAlternatives(){const e=contactEmail(),w=whatsappLink(),b=bookingUrl();return '<div class="contact-alt"><strong>Prefer to talk?</strong><p>Email <a href="mailto:'+esc(e)+'">'+esc(e)+'</a>'+(w?' or <a href="'+esc(w)+'" rel="noopener noreferrer">message us on WhatsApp</a>':'')+'. You can also message us on <a href="'+esc(instagramUrl)+'" rel="noopener noreferrer">Instagram</a>.</p>'+(b?btn('Book a call',esc(b),'secondary'):'')+'</div>'}
 function contactEmail(){const e=process.env.CONTACT_EMAIL||'';return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e)?e:'stefenshawks@gmail.com'}
 /* STATIC_SITE=1: pages are exported as plain files (scripts/build-static.js); forms then open an email instead of posting */
 function htmlTag(){return process.env.STATIC_SITE==='1'?'<html lang="en-IN" data-static="1" data-contact="'+esc(contactEmail())+'">':'<html lang="en-IN">'}
