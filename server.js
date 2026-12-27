@@ -83,10 +83,13 @@ function htmlTag(){return process.env.STATIC_SITE==='1'?'<html lang="en-IN" data
 function whatsappLink(){const n=String(process.env.WHATSAPP_NUMBER||'').replace(/[^0-9]/g,'');return n.length>=10&&n.length<=15?'https://wa.me/'+n+'?text='+encodeURIComponent('Hi Stefens & Hawks, I would like to discuss a project.'):''}
 function bookingUrl(){const u=process.env.BOOKING_URL||'';return /^https:\/\/[^\s"<>]+$/.test(u)?u:''}
 function socialUrl(){const u=process.env.SOCIAL_URL||'';return /^https:\/\/[^\s"<>]+$/.test(u)?u:''}
+const instagramUrl='https://www.instagram.com/stefenhawks';
+const profileLinks=()=>[instagramUrl,socialUrl()].filter((u,i,all)=>u&&all.indexOf(u)===i);
 function configuredLinks(){
  const email=contactEmail(), social=socialUrl(), wa=whatsappLink();
  let links='<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>';
  if(wa)links+='<a href="'+esc(wa)+'" rel="noopener noreferrer">WhatsApp</a>';
+ links+='<a href="'+esc(instagramUrl)+'" rel="noopener noreferrer">Instagram</a>';
  if(social)links+='<a href="'+esc(social)+'" rel="noopener noreferrer">Social profile</a>';
  return links;
 }
@@ -128,7 +131,7 @@ const productSchema={
 function structuredData(url,page){
  const base=siteBase(), org={'@type':'Organization','@id':base+'/#organization',name:'Stefens & Hawks',alternateName:'Stefens and Hawks',url:base+'/',logo:{'@type':'ImageObject',url:base+'/logo.png',width:512,height:512,caption:'Stefens & Hawks'},image:base+'/og-image.png',description:'Stefens & Hawks designs and builds websites, web and mobile apps, AI tools and business automation.',email:contactEmail(),
   contactPoint:{'@type':'ContactPoint',contactType:'sales',email:contactEmail(),url:base+'/contact',availableLanguage:['English','Tamil']},
-  founder:founders.map(([n,l])=>({'@type':'Person',name:n,sameAs:[l]})),...(socialUrl()?{sameAs:[socialUrl()]}:{})};
+  founder:founders.map(([n,l])=>({'@type':'Person',name:n,sameAs:[l]})),sameAs:profileLinks()};
  const graph=[org,{'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'Stefens & Hawks',publisher:{'@id':base+'/#organization'},inLanguage:'en-IN'}];
  if(page===notFoundPage)return graph;
  const pageType=url==='/about'?'AboutPage':url==='/contact'?'ContactPage':url==='/products'||url==='/services'?'CollectionPage':'WebPage';
