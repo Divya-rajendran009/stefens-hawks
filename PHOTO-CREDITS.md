@@ -30,5 +30,8 @@ Images are illustrative stock photography, not photographs of Stefens & Hawks st
 | photo-service-support.webp | [Pexels photo 7709185](https://www.pexels.com/photo/7709185/) |
 | photo-service-automation.webp | [Pexels photo 6779570](https://www.pexels.com/photo/6779570/) |
 | photo-service-network.webp | [Pexels photo 2881229](https://www.pexels.com/photo/2881229/) |
+| photo-learn-college.webp | [Pexels photo 15598638](https://www.pexels.com/photo/15598638/) |
+| photo-learn-school.webp | [Pexels photo 30889597](https://www.pexels.com/photo/30889597/) |
+| photo-learn-exams.webp | [Pexels photo 33984195](https://www.pexels.com/photo/33984195/) |
 
 Pandiyan Stores images (photo-pandiyan-fresh.webp, photo-pandiyan-pantry.webp, photo-pandiyan-care.webp) and pandiyan-mark.svg come from the Pandiyan Stores project's own storefront assets. The photographs are original generated illustrations recorded in that project's images/storefront/provenance.json.

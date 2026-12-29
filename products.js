@@ -25,7 +25,7 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, tend
 
   /* ---------- Feature blocks (home and products pages) ---------- */
   const products = [
-    { id: 'tendnest', name: 'TendNest', mark: '◈', status: 'Interactive preview', title: 'Your everyday services, all in one place.',
+    { id: 'tendnest', name: 'TendNest', mark: '◈', status: '', title: 'Your everyday services, all in one place.',
       text: 'Home services and repairs, in one app.',
       chips: tendCats, url: '/products/tendnest', cta: 'Explore TendNest', visual: () => tendVisual, cardVisual: tendCardVisual },
     { id: 'pandiyan', name: 'Pandiyan Stores', mark: '◉', status: 'Web store · Android app', title: 'Groceries and daily essentials, delivered.',
@@ -38,11 +38,11 @@ module.exports = function createProducts({ btn, eyebrow, photo, intro, cta, tend
   const caseUrls = { tendnest: '/case-studies/tendnest', pandiyan: '/case-studies/pandiyan-stores', erp: '/case-studies/college-erp' };
   const caseLink = id => '<p class="case-link"><a href="' + caseUrls[id] + '">Read the case study →</a></p>';
   const feature = (p, flip) => '<div class="feature' + (flip ? ' feature-flip' : '') + '" id="product-' + p.id + '">' + p.visual() +
-    '<div class="feature-copy"><div class="product-tag">' + p.mark + ' &nbsp; ' + p.name + ' <small>' + p.status + '</small></div><h3>' + p.title + '</h3><p>' + p.text + '</p>' +
+    '<div class="feature-copy"><div class="product-tag">' + p.mark + ' &nbsp; ' + p.name + (p.status ? ' <small>' + p.status + '</small>' : '') + '</div><h3>' + p.title + '</h3><p>' + p.text + '</p>' +
     '<div class="actions">' + btn(p.cta, p.url) + btn('Case study', caseUrls[p.id], 'secondary') + '</div></div></div>';
 
   const homeProducts = () => '<section class="section wrap"><div class="section-heading">' + eyebrow('OUR PRODUCTS') + '<h2>Our products.</h2><p><a class="inline-link" href="/case-studies">Case studies →</a></p></div><div class="product-cards">' +
-    products.map(p => '<a class="product-card product-card-' + p.id + '" href="' + p.url + '"><div class="product-card-visual">' + (p.cardVisual || p.visual)() + '</div><div class="product-card-copy"><span class="product-card-tag">' + p.name + ' · ' + p.status + '</span><h3>' + p.title + '</h3><span class="learn">Explore ' + p.name + ' ↗</span></div></a>').join('') +
+    products.map(p => '<a class="product-card product-card-' + p.id + '" href="' + p.url + '"><div class="product-card-visual">' + (p.cardVisual || p.visual)() + '</div><div class="product-card-copy"><span class="product-card-tag">' + p.name + (p.status ? ' · ' + p.status : '') + '</span><h3>' + p.title + '</h3><span class="learn">Explore ' + p.name + ' ↗</span></div></a>').join('') +
     '</div></section>';
 
   const productsPage = () => intro('OUR PRODUCTS', 'Ideas we’re building.', 'Home help, groceries and college administration.') +
