@@ -16,7 +16,7 @@ const services=[
 ['API & Integrations','Your tools, connected reliably.','APIs, integrations and data pipelines.','Teams with connected systems.','web']]
 const serviceExplorer=require('./service-explorer');
 const cats=[['Home cleaning','⌂'],['Plumbing','◈'],['Electrical','ϟ'],['Mechanic','⚙'],['Appliance repair','▣'],['Home maintenance','◇']];
-const links=[['Home','/'],['Services','/services'],['Products','/products'],['About','/about'],['Contact','/contact']];
+const links=[['Home','/'],['Services','/services'],['Products','/products'],['Learning Hub','/learning'],['About','/about'],['Contact','/contact']];
 function asset(name){let v='0';try{const st=fs.statSync(path.join(pub,name));v=st.size.toString(36)+Math.floor(st.mtimeMs).toString(36)}catch{}return '/'+name+'?v='+v}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mark='<img class="mark" src="/mark.png" alt="">';
@@ -49,8 +49,9 @@ const P=require('./products')({btn,eyebrow,photo,intro,cta:'',steps,tendVisual:p
 const L=require('./legal')({esc,intro,contactEmail});
 const R=require('./reviews')({root,esc});
 const CS=require('./case-studies')({btn,eyebrow,esc,visuals:P.visuals});
+const LH=require('./learning')({btn,eyebrow,intro,steps,esc});
 const DEMO=require('./erp-demo')({esc,eyebrow,intro});
-function home(){return '<section class="hero wrap"><div class="hero-copy">'+eyebrow('TECHNOLOGY & DIGITAL PRODUCTS')+'<h1>Building what’s<br><em>next.</em></h1><p>Digital products, apps and AI that help businesses grow.</p><div class="actions">'+btn('Start a Project','/contact')+btn('Explore Our Work','/products','secondary')+'</div></div>'+art+'</section><section class="section wrap" id="capabilities"><div class="section-heading">'+eyebrow('WHAT WE DO')+'<h2>Technology that moves<br>your business forward.</h2></div><div class="cards home-cards">'+serviceCards()+'</div><p class="case-link"><a href="/services">View all services →</a></p></section>'+P.homeProducts()+R.homeSection(eyebrow)+'<section class="section wrap home-process">'+eyebrow('OUR PROCESS')+'<h2>From idea to launch.</h2>'+steps(processSteps)+'</section>'+cta}
+function home(){return '<section class="hero wrap"><div class="hero-copy">'+eyebrow('TECHNOLOGY & DIGITAL PRODUCTS')+'<h1>Building what’s<br><em>next.</em></h1><p>Digital products, apps and AI that help businesses grow.</p><div class="actions">'+btn('Start a Project','/contact')+btn('Explore Our Work','/products','secondary')+'</div></div>'+art+'</section><section class="section wrap" id="capabilities"><div class="section-heading">'+eyebrow('WHAT WE DO')+'<h2>Technology that moves<br>your business forward.</h2></div><div class="cards home-cards">'+serviceCards()+'</div><p class="case-link"><a href="/services">View all services →</a></p></section>'+P.homeProducts()+LH.homeSection()+R.homeSection(eyebrow)+'<section class="section wrap home-process">'+eyebrow('OUR PROCESS')+'<h2>From idea to launch.</h2>'+steps(processSteps)+'</section>'+cta}
 function intro(k,h,p){return '<section class="page-intro wrap">'+eyebrow(k)+'<h1>'+h+'</h1><p>'+p+'</p></section>'}
 function servicePage(){return serviceExplorer({services,eyebrow,esc})}
 function products(){return P.productsPage()}
@@ -99,7 +100,7 @@ const pages={'/':['Home',home,'Stefens & Hawks designs and builds websites, web 
 '/case-studies/tendnest':['TendNest Case Study',()=>CS.page('tendnest'),'How we built TendNest, a home services and on-demand local help app with customer, helper and admin roles, live updates and safety built in.'],
 '/case-studies/pandiyan-stores':['Pandiyan Stores Case Study',()=>CS.page('pandiyan-stores'),'How we built Pandiyan Stores, a mobile-first online supermarket for Theni with Tamil and English search, cash on delivery and a store-team workspace.'],
 '/case-studies/college-erp':['College ERP Case Study',()=>CS.page('college-erp'),'How we are building College ERP for Indian colleges: QR attendance, CO-PO attainment for NAAC and NBA, fees, parent alerts and separate data for every college.'],
-'/about':['About',about,'Stefens & Hawks brings engineering, design and AI together to build useful digital products. Learn about our vision, mission and approach.'],'/review':['Leave a Review',reviewForm,'Worked with Stefens & Hawks? Share a short review of your website, app or AI project. Every review is checked before it is published.','Leave a Review | Stefens & Hawks'],
+'/learning':['Learning Hub',()=>LH.page(),'Stefens & Hawks Learning Hub: school classes 6 to 12 for CBSE and Tamil Nadu State Board, previous year papers and mock tests for UPSC, TNPSC, SSC, Bank PO, Railways, JEE, NEET and CAT, and 6-month career packages with a government-certified certificate and a paid internship from ₹20,000 a month.'],'/about':['About',about,'Stefens & Hawks brings engineering, design and AI together to build useful digital products. Learn about our vision, mission and approach.'],'/review':['Leave a Review',reviewForm,'Worked with Stefens & Hawks? Share a short review of your website, app or AI project. Every review is checked before it is published.','Leave a Review | Stefens & Hawks'],
 '/contact':['Contact',contact,'Tell Stefens & Hawks about your website, app, AI or automation project and the outcome you have in mind.'],'/privacy':['Privacy Policy',()=>L.privacy(),'How Stefens & Hawks collects, uses and protects personal data shared through this website, and your rights under the DPDP Act.'],'/terms':['Terms',()=>L.terms(),'Terms for using the Stefens & Hawks website.']};
 const seoTitles={
  '/products/college-erp/demo':'Book a College ERP Demo for Your College | Stefens & Hawks',
@@ -114,12 +115,13 @@ const seoTitles={
  '/products/tendnest/app':'Try the TendNest App Preview | Stefens & Hawks',
  '/products/pandiyan-stores':'Pandiyan Stores: Online Grocery Delivery in Theni, Tamil Nadu | Stefens & Hawks',
  '/products/college-erp':'College ERP for Indian Colleges: Attendance, CO-PO & NAAC | Stefens & Hawks',
+ '/learning':'Learning Hub: School Classes 6–12, Exam Mock Tests & Career Courses | Stefens & Hawks',
  '/about':'About Stefens & Hawks: Engineering, Design and AI',
  '/contact':'Contact Stefens & Hawks: Start Your Web, App or AI Project',
  '/privacy':'Privacy Policy | Stefens & Hawks',
  '/terms':'Terms and Conditions | Stefens & Hawks'};
 for(const k of Object.keys(seoTitles))if(pages[k])pages[k][3]=seoTitles[k];
-const crumbNames={'/products/college-erp/demo':'Book a demo','/case-studies':'Case Studies','/case-studies/tendnest':'TendNest','/case-studies/pandiyan-stores':'Pandiyan Stores','/case-studies/college-erp':'College ERP','/review':'Leave a Review','/services':'Services','/products':'Products','/products/tendnest':'TendNest','/products/tendnest/app':'TendNest App','/products/pandiyan-stores':'Pandiyan Stores','/products/college-erp':'College ERP','/about':'About','/contact':'Contact','/privacy':'Privacy Policy','/terms':'Terms'};
+const crumbNames={'/learning':'Learning Hub','/products/college-erp/demo':'Book a demo','/case-studies':'Case Studies','/case-studies/tendnest':'TendNest','/case-studies/pandiyan-stores':'Pandiyan Stores','/case-studies/college-erp':'College ERP','/review':'Leave a Review','/services':'Services','/products':'Products','/products/tendnest':'TendNest','/products/tendnest/app':'TendNest App','/products/pandiyan-stores':'Pandiyan Stores','/products/college-erp':'College ERP','/about':'About','/contact':'Contact','/privacy':'Privacy Policy','/terms':'Terms'};
 function crumbTrail(url){if(url==='/'||!crumbNames[url])return [];const parts=url.split('/').filter(Boolean);const trail=[['Home','/']];let acc='';for(const p of parts){acc+='/'+p;if(crumbNames[acc])trail.push([crumbNames[acc],acc])}return trail}
 function breadcrumbNav(url){const t=crumbTrail(url);if(t.length<3)return '';return '<nav class="breadcrumb wrap" aria-label="Breadcrumb"><ol>'+t.map(([n,u],i)=>i===t.length-1?'<li aria-current="page">'+esc(n)+'</li>':'<li><a href="'+u+'">'+esc(n)+'</a></li>').join('')+'</ol></nav>'}
 const founders=[['Smirthika Dharmalingam','https://www.linkedin.com/in/smirthika-dharmalingam'],['Divya Rajendran','https://www.linkedin.com/in/divya-rajendran-145b76346']];

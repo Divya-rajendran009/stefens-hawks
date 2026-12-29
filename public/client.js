@@ -109,3 +109,16 @@ if(screenLinks.length && typeof HTMLDialogElement!=='undefined'){
   if(words.length>2){const last=words.pop(),accent=document.createElement('span');accent.className='ink-accent';accent.textContent=last;intro.textContent=words.join(' ')+' ';intro.append(accent);}
  }
 }
+
+/* Learning Hub sections: fade and rise in as they scroll into view, and count numbers up. Elements already on screen,
+   and everything when "reduce motion" is on, are left as they are. */
+(()=>{const items=[...document.querySelectorAll('.lh-reveal')],counts=[...document.querySelectorAll('.lh-count')];
+if(!items.length&&!counts.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const below=e=>e.getBoundingClientRect().top>innerHeight*.9;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ if(e.target.classList.contains('lh-count'))run(e.target);else e.target.classList.add('lh-in')}),{rootMargin:'0px 0px -12% 0px'});
+items.forEach(e=>{if(below(e)){e.classList.add('lh-armed');io.observe(e)}});
+const fmt=(n,p)=>p+Math.round(n).toLocaleString('en-IN');
+function run(el){const to=+el.dataset.to,p=el.dataset.prefix||'',t0=performance.now(),d=1400;
+ const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=fmt(to*(1-Math.pow(1-k,3)),p);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+counts.forEach(el=>{if(below(el)){el.textContent=fmt(0,el.dataset.prefix||'');io.observe(el)}})})();
