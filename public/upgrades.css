@@ -70,6 +70,8 @@
 /* ---------- Product detail pages ---------- */
 .product-hero-visual{margin-bottom:10px}
 .product-hero-visual .erp-visual{padding-block:34px 46px}
+.feature .product-visual.erp-visual{height:auto;min-height:300px;padding-block:28px 44px}
+@media(max-width:1180px){.product-hero-visual .product-visual.erp-visual{height:auto;min-height:250px}}
 @media(min-width:851px){.product-hero-visual .erp-window{width:min(760px,78%);font-size:14px}.product-hero-visual .erp-tile{padding:14px}.product-hero-visual .erp-tile small{font-size:12px}.product-hero-visual .erp-tile strong{font-size:34px}.product-hero-visual .erp-chart{height:140px}.product-hero-visual .erp-chart b,.product-hero-visual .erp-chart i{font-size:11px}}
 .product-hero-visual .product-visual{border-radius:22px;min-height:clamp(340px,40vw,520px)}
 .product-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:15px;overflow:hidden;margin-top:28px}

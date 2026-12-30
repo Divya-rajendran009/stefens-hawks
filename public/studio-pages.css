@@ -56,6 +56,11 @@
 .about-principle-grid span {font-size:11px;font-weight:700;color:#8064a7;letter-spacing:.08em}
 .about-principle-grid h3 {font-size:19px;margin:8px 0 4px}
 .about-principle-grid p {font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+@media(max-width:850px){
+ .about-hero,.about-story{grid-template-columns:1fr}
+ .about-hero-copy>p,.about-story p{max-width:none}
+}
+@media(max-width:650px){.about-principle-grid{grid-template-columns:1fr}}
 
 /* Learning Hub: placement partner logos (home and /learning) */
 .partners .section-heading{text-align:center}
@@ -198,6 +203,12 @@
  .lh-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
  .lh-exams{grid-template-columns:repeat(2,minmax(0,1fr))}
  .lh-split-photo img{aspect-ratio:4/3}
+}
+@media(min-width:561px) and (max-width:850px){
+ .lh-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lh-track{aspect-ratio:4/5}
+ .lh-track:last-child{grid-column:1/-1;aspect-ratio:2/1}
+ .lh-track:last-child img{object-position:22% 35%}
 }
 @media(max-width:560px){
  .lh-packages,.lh-perks{grid-template-columns:1fr}
