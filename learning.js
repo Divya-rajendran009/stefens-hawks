@@ -113,7 +113,8 @@ module.exports = ({ btn, eyebrow, esc }) => {
     '<div class="lh-tracks lh-reveal lh-stagger">' + tracks.map(([id, img, alt, tag, h, p]) => '<a class="lh-track" href="/learning#' + id + '">' + photo(img, alt) +
       '<div class="lh-track-body"><span class="lh-tag">' + esc(tag) + '</span><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p><span class="lh-go">' + icon('arrow') + '</span></div></a>').join('') + '</div>' +
     '<div class="lh-stats lh-reveal lh-stagger">' + [[23, 'tech courses'], [205, 'hands-on labs'], [exams.length, 'competitive exams'], [20000, 'monthly internship stipend', '₹']].map(stat).join('') + '</div>' +
-    '</section>' + partnersSection('home-partners', 'Trusted by', '');
+    '</section>';
+  const homePartners = () => partnersSection('home-partners', 'Trusted by', '');
 
-  return { url, page, homeSection };
+  return { url, page, homeSection, homePartners };
 };
